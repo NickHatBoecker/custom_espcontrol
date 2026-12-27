@@ -15,7 +15,7 @@
 
 - Treat `main` as the stable branch.
 - For normal code, firmware, configuration, UI, or documentation changes, create a short-lived branch from the latest `main`.
-- Use a separate git worktree for feature or fix work so multiple issues can be developed and tested at the same time without changing `main`.
+- Use a separate git branch for feature or fix work so multiple issues can be developed and tested at the same time without changing `main`.
 - Use short, descriptive branch names like `fix-display-timeout` or `update-pr-workflow`; do not include `codex` in branch names or PR titles.
 - Infer the branch name from the requested outcome unless the task is ambiguous.
 - Keep each branch focused on one bug fix, feature, device change, cleanup, or documentation change.
