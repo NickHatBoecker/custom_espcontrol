@@ -424,6 +424,14 @@ bool prepare_basic_card(const PageStore& store, CardId id, BasicCardDefinition& 
       out.icon = area == "entered" ? "Connecting Airports"
                  : area == "exited" ? "Airplane Mode Inactive" : "Travel";
     out.icon_on = out.icon;
+  } else if (type == "waste_collection") {
+    out.kind = BasicCardKind::WASTE_COLLECTION;
+    out.unit = {};
+    out.sensor = {};
+    out.label = {};
+    if (out.icon.empty() || out.icon == "Auto") out.icon = "Trash Can";
+    out.icon_on = out.icon;
+    out.active_color = true;
   } else if (type == "weather" || type == "weather_forecast") {
     out.label = {};
     out.icon = out.icon_on = "Weather Cloudy";
@@ -674,6 +682,7 @@ bool prepare_basic_card(const PageStore& store, CardId id, BasicCardDefinition& 
     case BasicCardKind::FAN_DIRECTION:
     case BasicCardKind::FAN_PRESET:
     case BasicCardKind::OPTION_SELECT:
+    case BasicCardKind::WASTE_COLLECTION:
     case BasicCardKind::FAN_SWITCH:
     case BasicCardKind::FAN_OSCILLATE:
     case BasicCardKind::PERCENT_SLIDER:
@@ -1468,6 +1477,19 @@ static BasicCardState read_basic_card_base(
       if (available(name)) result.sublabel = name.value.substr(0, HA_FRIENDLY_NAME_MAX_LEN);
     }
     if (result.sublabel.empty()) result.sublabel = basic_card_default_label(card, translate);
+    return result;
+  }
+  if (card.kind == BasicCardKind::WASTE_COLLECTION) {
+    const auto date = find(state, handle, card.entity);
+    const auto days_value = find(state, handle, card.entity, "days_until");
+    const int days = available(date) && available(days_value) ? waste::parse_days(days_value.value) : -1;
+    waste::format_title(result.text, sizeof(result.text),
+                        available(date) ? date.value : std::string_view{}, days, translate);
+    result.formatted_label = true;
+    result.on = days >= 0 && days <= 1 && std::strcmp(result.text, "--") != 0;
+    const auto color = find(state, handle, card.entity, "color");
+    uint32_t fill = 0;
+    if (result.on && available(color) && waste::parse_color(color.value, fill)) result.sensor_color = fill;
     return result;
   }
   if (card.kind == BasicCardKind::WEATHER) {

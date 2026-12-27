@@ -22,6 +22,7 @@
 #include "page_percent_slider_runtime.h"
 #include "page_renderer_runtime.h"
 #include "page_timer_runtime.h"
+#include "waste_card_view.h"
 #include "weather_card_view.h"
 
 namespace espcontrol::pages {
@@ -68,7 +69,8 @@ enum class BasicCardKind : uint8_t {
   ALARM,
   IMAGE,
   WIFI_QR,
-  SCREEN_LOCK
+  SCREEN_LOCK,
+  WASTE_COLLECTION
 };
 enum class BasicActionDisplay:uint8_t { NONE, ICON, TEXT, NUMBER };
 enum class BasicFolderMode : uint8_t { NONE, ENTITY, CLIMATE, MOWER, TIMER, CHILDREN, NUMBER, TEXT, STATUS, ALARM, POSITION, PREVIEW };

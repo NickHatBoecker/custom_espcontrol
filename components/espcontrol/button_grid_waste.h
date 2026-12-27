@@ -1,7 +1,7 @@
 #pragma once
 
-#include <cstdio>
-#include <cstdlib>
+#include "waste_card_view.h"
+#include "waste_modal_lifetime.h"
 
 // Internal implementation detail for button_grid.h. Include button_grid.h from device YAML.
 
@@ -46,9 +46,11 @@ inline WasteModalUi &waste_modal_ui() {
 
 inline void waste_hide_modal() {
   WasteModalUi &ui = waste_modal_ui();
+  WasteCardCtx *closing = ui.active;
   lv_obj_t *overlay = ui.overlay;
   ui = WasteModalUi();
   control_modal_delete_overlay(ControlModalKind::WASTE_COLLECTION, overlay);
+  waste_modal_lifetime().notify_closed(closing);
 }
 
 inline void WasteCardCtx::detach() {
@@ -62,34 +64,18 @@ inline bool waste_card_ready(const WasteCardCtx *ctx) {
   return ctx && ctx->available && ctx->days_until >= 0 && ctx->date.size() >= 10;
 }
 
-// "Mo, 28.12." from an ISO date, using the localized weekday abbreviation.
+inline const char *waste_translate(const char *key) { return espcontrol_i18n(key); }
+
 inline std::string waste_date_label(const std::string &date) {
-  if (date.size() < 10 || date[4] != '-' || date[7] != '-') return "--";
-  const int month = std::atoi(date.c_str() + 5);
-  const int day = std::atoi(date.c_str() + 8);
-  if (month < 1 || month > 12 || day < 1 || day > 31) return "--";
-  std::string weekday = espcontrol_i18n(std::string(
-    espcontrol::weather::WEEKDAY_LABELS[espcontrol::weather::weekday(date.c_str())]));
-  if (!weekday.empty() && weekday.back() == '.') weekday.pop_back();
   char buf[32];
-  snprintf(buf, sizeof(buf), "%s, %d.%d.", weekday.c_str(), day, month);
-  return buf;
+  return espcontrol::waste::format_date(buf, sizeof(buf), date, waste_translate) ? buf : "--";
 }
 
 inline std::string waste_card_title(const WasteCardCtx *ctx) {
-  if (!waste_card_ready(ctx)) return "--";
-  if (ctx->days_until == 0) return espcontrol_i18n(std::string("Today"));
-  if (ctx->days_until == 1) return espcontrol_i18n(std::string("Tomorrow"));
-  return waste_date_label(ctx->date);
-}
-
-// Dark highlight colours (black residual waste bin) would vanish on the black
-// screen background, so they get a light border.
-inline bool waste_color_needs_border(uint32_t color) {
-  const uint32_t r = (color >> 16) & 0xFF;
-  const uint32_t g = (color >> 8) & 0xFF;
-  const uint32_t b = color & 0xFF;
-  return (r * 299 + g * 587 + b * 114) / 1000 < 48;
+  char buf[32];
+  espcontrol::waste::format_title(buf, sizeof(buf), ctx ? std::string_view(ctx->date) : std::string_view(),
+                                  waste_card_ready(ctx) ? ctx->days_until : -1, waste_translate);
+  return buf;
 }
 
 inline void waste_apply_card(WasteCardCtx *ctx) {
@@ -104,7 +90,7 @@ inline void waste_apply_card(WasteCardCtx *ctx) {
     const uint32_t fill = ctx->has_color
       ? display_correct_color(ctx->color, ctx->display) : ctx->accent_color;
     apply_button_colors(ctx->btn, true, fill, false, 0);
-    if (ctx->has_color && waste_color_needs_border(ctx->color)) border = 3;
+    if (ctx->has_color && espcontrol::waste::color_needs_border(ctx->color)) border = 3;
   }
   lv_obj_set_style_border_width(ctx->btn, border, checked);
   lv_obj_set_style_border_color(ctx->btn, lv_color_hex(0xB0B0B0), checked);
@@ -128,7 +114,7 @@ inline std::vector<std::string> waste_split_bins(const std::string &text) {
 }
 
 inline void waste_open_modal(WasteCardCtx *ctx) {
-  if (!waste_card_ready(ctx) || !ctx->btn) return;
+  if (!waste_card_ready(ctx)) return;  // The pooled renderer has no card button.
   ControlModalShell shell = control_modal_open_shell(
     ControlModalKind::WASTE_COLLECTION, ctx->btn, ctx->width_compensation_percent,
     ctx->icon_font, waste_hide_modal);
@@ -163,6 +149,7 @@ inline void waste_open_modal(WasteCardCtx *ctx) {
     if (row) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(row, false);
   }
   lv_obj_move_foreground(shell.overlay);
+  if (!waste_modal_lifetime().widgets_ready(shell.overlay)) waste_hide_modal();
 }
 
 // The open popup is a snapshot, so close it when the data behind it changes.

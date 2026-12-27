@@ -1456,7 +1456,7 @@ class PageBasicLvglPort final:public PageRendererPort {
            definition.kind == BasicCardKind::CLOCK || definition.kind == BasicCardKind::CALENDAR ||
            definition.kind == BasicCardKind::STATUS || definition.kind == BasicCardKind::WEATHER ||
            definition.kind == BasicCardKind::FORECAST || definition.kind == BasicCardKind::FLIGHTS ||
-           definition.kind == BasicCardKind::IMAGE)
+           definition.kind == BasicCardKind::WASTE_COLLECTION || definition.kind == BasicCardKind::IMAGE)
             ? theme_.sensor_surface
             : theme_.surface;
     if(checked)background=definition.custom_on?correct(definition.on_color):definition.custom_off&&!definition.theme_active?correct(active_card_color(definition.off_color)):theme_.active;
@@ -1527,6 +1527,18 @@ class PageBasicLvglPort final:public PageRendererPort {
       s.painted = true;
       s.background = background;
       s.foreground = paint_foreground;
+    }
+    // Shells are shared between pages, so the border is removed again when this
+    // shell is rebound to another card or the collection is no longer due.
+    const bool waste_border = definition.kind == BasicCardKind::WASTE_COLLECTION && value.sensor_color &&
+                              waste::color_needs_border(*value.sensor_color);
+    if (waste_border || s.waste_border) {
+      for (const auto selector : {static_cast<lv_style_selector_t>(LV_PART_MAIN),
+                                  static_cast<lv_style_selector_t>(LV_PART_MAIN) | LV_STATE_CHECKED}) {
+        lv_obj_set_style_border_width(w.button, waste_border ? 3 : 0, selector);
+        lv_obj_set_style_border_color(w.button, lv_color_hex(waste_border ? 0xB0B0B0 : 0x000000), selector);
+      }
+      s.waste_border = waste_border;
     }
     if(w.fill) {
       if (definition.kind == BasicCardKind::PERCENT_SLIDER ||
@@ -1862,7 +1874,7 @@ class PageBasicLvglPort final:public PageRendererPort {
     lv_coord_t sensor_x{0}, sensor_y{0}, sensor_width{0}, value_width{0};
     lv_coord_t unit_bottom_padding{0}, sensor_column_gap{0};
     lv_coord_t title_max_height{0}, value_max_height{0};
-    bool painted{false}, stacked_reading{false}, bound_title{false}, numeric_sublabel{false};
+    bool painted{false}, stacked_reading{false}, bound_title{false}, numeric_sublabel{false}, waste_border{false};
     lv_label_long_mode_t value_mode{LV_LABEL_LONG_WRAP};
     const lv_font_t *value_font{nullptr}, *unit_font{nullptr};
     size_t index{0};
@@ -3351,6 +3363,7 @@ class PageBasicLvglPort final:public PageRendererPort {
       case BasicCardKind::FAN_CONTROL:
       case BasicCardKind::FAN_PRESET:
       case BasicCardKind::OPTION_SELECT:
+      case BasicCardKind::WASTE_COLLECTION:
       case BasicCardKind::MEDIA_CONTROL:
       case BasicCardKind::MEDIA_COVER_ART:
       case BasicCardKind::FORECAST:
@@ -3540,7 +3553,8 @@ class PageBasicLvglPort final:public PageRendererPort {
       else
         port->actions_.action(port->actions_.owner, origin);
     } else if ((definition.kind == BasicCardKind::FAN_PRESET ||
-                definition.kind == BasicCardKind::OPTION_SELECT) &&
+                definition.kind == BasicCardKind::OPTION_SELECT ||
+                definition.kind == BasicCardKind::WASTE_COLLECTION) &&
                port->actions_.control)
       port->actions_.control(port->actions_.owner, origin);
     else if (definition.kind == BasicCardKind::CLIMATE && port->actions_.climate)
