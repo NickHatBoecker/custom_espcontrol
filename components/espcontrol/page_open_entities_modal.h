@@ -48,6 +48,7 @@ struct PageOpenEntitiesModalFamily {
     const bool changed = state.initialized && (next_count != ctx.count || next_names != ctx.names);
     ctx.count = next_count;
     ctx.names = next_names;
+    ctx.available = next_count >= 0;
     state.revision = revision;
     state.initialized = true;
     // The open popup is a snapshot, so close it when the data behind it changes.

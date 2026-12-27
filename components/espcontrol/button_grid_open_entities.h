@@ -18,6 +18,7 @@ struct OpenEntitiesCardCtx {
   std::string label_one;
   std::string label_other;
   int count = -1;
+  bool available = false;  // Required by the shared popup port.
   uint32_t accent_color = 0;
   int width_compensation_percent = 100;
   lv_obj_t *btn = nullptr;
