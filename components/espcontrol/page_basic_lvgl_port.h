@@ -1136,6 +1136,7 @@ class PageBasicLvglPort final:public PageRendererPort {
           s.definition->definition.kind == BasicCardKind::FAN_DIRECTION ||
           s.definition->definition.kind == BasicCardKind::FAN_PRESET ||
           s.definition->definition.kind == BasicCardKind::OPTION_SELECT ||
+          s.definition->definition.kind == BasicCardKind::WASTE_COLLECTION ||
           s.definition->definition.kind == BasicCardKind::COVER ||
           s.definition->definition.kind == BasicCardKind::FORECAST ||
           s.definition->definition.kind == BasicCardKind::MEDIA_ACTION ||
