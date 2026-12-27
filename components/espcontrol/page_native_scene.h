@@ -40,6 +40,7 @@ public:
   PAGE_NATIVE_STYLE(PageControlModalEnvironment);
   PAGE_NATIVE_STYLE(PageFanControlModalEnvironment);
   PAGE_NATIVE_STYLE(PageOptionSelectModalEnvironment);
+  PAGE_NATIVE_STYLE(PageWasteModalEnvironment);
   PAGE_NATIVE_STYLE(PageMediaVolumeModalEnvironment);
   PAGE_NATIVE_STYLE(PageMediaControlModalEnvironment);
   PAGE_NATIVE_STYLE(PageWeatherModalStyle);
@@ -1392,6 +1393,7 @@ private:
     PAGE_NATIVE_RESOLVER(fan, PageFanControlModalEnvironment);
     PAGE_NATIVE_RESOLVER(fan_preset, PageFanControlModalEnvironment);
     PAGE_NATIVE_RESOLVER(options, PageOptionSelectModalEnvironment);
+    PAGE_NATIVE_RESOLVER(waste, PageWasteModalEnvironment);
     PAGE_NATIVE_RESOLVER(volume, PageMediaVolumeModalEnvironment);
     PAGE_NATIVE_RESOLVER(weather, PageWeatherModalStyle);
     PAGE_NATIVE_RESOLVER(confirmation, PageConfirmationModalEnvironment);

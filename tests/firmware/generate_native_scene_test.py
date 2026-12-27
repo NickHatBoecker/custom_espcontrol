@@ -29,6 +29,7 @@ for family, name in (
         ('light_cover', 'PageControlModalEnvironment'),
         ('fan_control', 'PageFanControlModalEnvironment'),
         ('option_select', 'PageOptionSelectModalEnvironment'),
+        ('waste', 'PageWasteModalEnvironment'),
         ('media_volume', 'PageMediaVolumeModalEnvironment'),
         ('media_control', 'PageMediaControlModalEnvironment'),
         ('weather', 'PageWeatherModalStyle'),

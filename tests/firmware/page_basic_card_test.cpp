@@ -54,6 +54,37 @@ struct Fixture {
   }
   std::array<uint8_t,8192>document{};size_t size{0};alignas(std::max_align_t)std::array<uint8_t,32768>arena{};PageStore store;
 };
+void waste_collection_card(const DeviceUiLimits &limits) {
+  const Fixture waste(limits, "sensor.bins;;Trash Can;Auto;;;waste_collection");
+  PageCardDependencies dependencies;
+  Arena arena;
+  Subscriptions subscriptions;
+  PageEntityStateRuntime state(dependencies, arena, subscriptions, {32, 32, 2048});
+  assert(state.prepare(waste.store));
+  state.activate_prepared(waste.store);
+  BasicCardDefinition card;
+  // Saving is rejected on the panel when this fails.
+  assert(prepare_basic_card(waste.store, 0, card));
+  assert(card.kind == BasicCardKind::WASTE_COLLECTION && card.ha_input && card.icon == "Trash Can");
+
+  const auto title = [&]() { return std::string(read_basic_card(card, {17, 0}, state).text); };
+  assert(title() == "--");
+  subscriptions.send("sensor.bins", "", "2026-12-28");
+  subscriptions.send("sensor.bins", "days_until", "5");
+  subscriptions.send("sensor.bins", "color", "#000000");
+  auto view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.text, "Mon, 28.12.") == 0 && view.formatted_label && !view.on && !view.sensor_color);
+  subscriptions.send("sensor.bins", "days_until", "1");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.text, "Tomorrow") == 0 && view.on && view.sensor_color == 0x000000u);
+  subscriptions.send("sensor.bins", "days_until", "0");
+  subscriptions.send("sensor.bins", "color", "");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.text, "Today") == 0 && view.on && !view.sensor_color);
+  subscriptions.send("sensor.bins", "days_until", "-1");
+  assert(title() == "--");
+}
+
 void subpage_presets(const DeviceUiLimits &limits) {
   Fixture climate(limits, "climate.room;Heating;Thermostat;Auto;indicator;;subpage;;"
                          "subpage_kind=climate,label_display=actual,number_display=target");
@@ -2401,6 +2432,7 @@ int main() {
     profile(limits);
     climate_profile(limits);
     subpage_presets(limits);
+    waste_collection_card(limits);
     status_actions_profile(limits);
     control_profile(limits);
     indicator_eligibility(limits);
