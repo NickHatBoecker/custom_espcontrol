@@ -440,6 +440,14 @@ bool prepare_basic_card(const PageStore& store, CardId id, BasicCardDefinition& 
     if (out.icon.empty() || out.icon == "Auto") out.icon = "Door";
     if (out.icon_on.empty() || out.icon_on == "Auto") out.icon_on = "Door Open";
     out.active_color = true;
+  } else if (type == "lights_on") {
+    // label: caption for zero or several lights, unit: caption for exactly one.
+    out.kind = BasicCardKind::LIGHTS_ON;
+    out.sensor = out.unit;
+    out.unit = {};
+    if (out.icon.empty() || out.icon == "Auto") out.icon = "Lightbulb Off";
+    if (out.icon_on.empty() || out.icon_on == "Auto") out.icon_on = "Lightbulb Group";
+    out.active_color = true;
   } else if (type == "weather" || type == "weather_forecast") {
     out.label = {};
     out.icon = out.icon_on = "Weather Cloudy";
@@ -692,6 +700,7 @@ bool prepare_basic_card(const PageStore& store, CardId id, BasicCardDefinition& 
     case BasicCardKind::OPTION_SELECT:
     case BasicCardKind::WASTE_COLLECTION:
     case BasicCardKind::OPEN_ENTITIES:
+    case BasicCardKind::LIGHTS_ON:
     case BasicCardKind::FAN_SWITCH:
     case BasicCardKind::FAN_OSCILLATE:
     case BasicCardKind::PERCENT_SLIDER:
@@ -1512,6 +1521,18 @@ static BasicCardState read_basic_card_base(
     result.numeric = true;
     result.on = count > 0;
     result.label = open_entities::caption(count, card.sensor, card.label, translate);
+    return result;
+  }
+  if (card.kind == BasicCardKind::LIGHTS_ON) {
+    const auto state_value = find(state, handle, card.entity);
+    const int count = available(state_value) ? lights_on::parse_count(state_value.value) : -1;
+    if (count < 0)
+      std::snprintf(result.number, sizeof(result.number), "--");
+    else
+      std::snprintf(result.number, sizeof(result.number), "%d", count);
+    result.numeric = true;
+    result.on = count > 0;
+    result.label = lights_on::caption(count, card.sensor, card.label, translate);
     return result;
   }
   if (card.kind == BasicCardKind::WEATHER) {

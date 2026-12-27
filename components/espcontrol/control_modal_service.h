@@ -21,6 +21,7 @@ enum class ControlModalKind {
   WEATHER_FORECAST,
   WASTE_COLLECTION,
   OPEN_ENTITIES,
+  LIGHTS_ON,
 };
 
 using ControlModalCloseCallback = void (*)();

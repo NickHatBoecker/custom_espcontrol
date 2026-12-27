@@ -117,6 +117,45 @@ void open_entities_card(const DeviceUiLimits &limits) {
   assert(std::strcmp(read_basic_card(card, {17, 0}, state).number, "--") == 0);
 }
 
+void lights_on_card(const DeviceUiLimits &limits) {
+  const Fixture lamps(limits, "sensor.lamps;Lichter;;;;Licht;lights_on");
+  PageCardDependencies dependencies;
+  Arena arena;
+  Subscriptions subscriptions;
+  PageEntityStateRuntime state(dependencies, arena, subscriptions, {32, 32, 4096});
+  assert(state.prepare(lamps.store));
+  state.activate_prepared(lamps.store);
+  BasicCardDefinition card;
+  assert(prepare_basic_card(lamps.store, 0, card));
+  assert(card.kind == BasicCardKind::LIGHTS_ON && card.ha_input && card.active_color);
+  assert(card.icon == "Lightbulb Off" && card.icon_on == "Lightbulb Group");
+
+  auto view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "--") == 0 && !view.on && view.label == "Lichter");
+  subscriptions.send("sensor.lamps", "", "1");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "1") == 0 && view.on && view.label == "Licht");
+  subscriptions.send("sensor.lamps", "", "2");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "2") == 0 && view.on && view.label == "Lichter");
+
+  // The long press and "All off" switch exactly what the sensor lists.
+  const std::string_view listed = "light.kueche|K\xc3\xbc""chenlicht\nbroken line\nlight.flur|Flur|oben\nswitch.lampe";
+  subscriptions.send("sensor.lamps", "on_lights", std::string(listed).c_str());
+  assert(state.read_attribute({17, 0}, "sensor.lamps", "on_lights").value == listed);
+  assert(lights_on::entity_list(listed) == "light.kueche,light.flur,switch.lampe");
+  std::string_view rest = listed;
+  lights_on::Light light;
+  assert(lights_on::next_light(rest, light) && light.name == "K\xc3\xbc""chenlicht");
+  assert(lights_on::next_light(rest, light) && light.entity == "light.flur" && light.name == "Flur|oben");
+  assert(lights_on::next_light(rest, light) && light.name == "switch.lampe");
+  assert(!lights_on::next_light(rest, light));
+  assert(lights_on::entity_list("None").empty() && lights_on::entity_list("").empty());
+  // A shortened list never ends in a partial entity id.
+  assert(lights_on::whole_lines("light.a|A\nlight.b|B", 14) == "light.a|A");
+  assert(lights_on::whole_lines("light.a|A", 3).empty());
+}
+
 void subpage_presets(const DeviceUiLimits &limits) {
   Fixture climate(limits, "climate.room;Heating;Thermostat;Auto;indicator;;subpage;;"
                          "subpage_kind=climate,label_display=actual,number_display=target");
@@ -2466,6 +2505,7 @@ int main() {
     subpage_presets(limits);
     waste_collection_card(limits);
     open_entities_card(limits);
+    lights_on_card(limits);
     status_actions_profile(limits);
     control_profile(limits);
     indicator_eligibility(limits);

@@ -7,6 +7,7 @@ alarm=Alarma
 alarm_action_failed=Acción de alarma fallida
 alarm_did_not_change=La alarma no cambió
 all_done=Todo listo
+all_off=Apagar todo
 all_controls=Todos los controles
 always_on=Siempre encendido
 arm_away=Armar fuera

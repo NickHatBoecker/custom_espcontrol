@@ -258,6 +258,72 @@
       }
     },
     {
+      "name": "lights_on: default",
+      "sourceKind": "contract",
+      "sourceType": "lights_on",
+      "mode": "default",
+      "canonicalType": "lights_on",
+      "web": {
+        "registration": "lights_on",
+        "picker": {
+          "main": true,
+          "subpage": true,
+          "infoOnly": false
+        },
+        "preview": {
+          "available": true,
+          "fingerprint": "4cae5c48fc84b0bc"
+        }
+      },
+      "firmware": {
+        "family": "LIGHTS_ON"
+      },
+      "lifecycle": {
+        "subscriptions": [
+          "state",
+          "attributes"
+        ],
+        "actions": [
+          "home_assistant_service",
+          "modal"
+        ],
+        "modalOwner": "lights_on"
+      }
+    },
+    {
+      "name": "lights_on: custom icon",
+      "sourceKind": "contract",
+      "sourceType": "lights_on",
+      "mode": "custom icon",
+      "canonicalType": "lights_on",
+      "web": {
+        "registration": "lights_on",
+        "picker": {
+          "main": true,
+          "subpage": true,
+          "infoOnly": false
+        },
+        "preview": {
+          "available": true,
+          "fingerprint": "4cae5c48fc84b0bc"
+        }
+      },
+      "firmware": {
+        "family": "LIGHTS_ON"
+      },
+      "lifecycle": {
+        "subscriptions": [
+          "state",
+          "attributes"
+        ],
+        "actions": [
+          "home_assistant_service",
+          "modal"
+        ],
+        "modalOwner": "lights_on"
+      }
+    },
+    {
       "name": "timer: countdown",
       "sourceKind": "contract",
       "sourceType": "timer",

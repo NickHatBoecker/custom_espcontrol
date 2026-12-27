@@ -7,6 +7,7 @@ alarm=Сигнализация
 alarm_action_failed=Не удалось выполнить действие сигнализации
 alarm_did_not_change=Сигнализация не изменилась
 all_done=Готово
+all_off=Выключить всё
 all_controls=Все элементы управления
 always_on=Всегда включено
 arm_away=Поставить (Вне дома)

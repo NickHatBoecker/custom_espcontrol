@@ -7,6 +7,7 @@ alarm=אזעקה
 alarm_action_failed=פעולת האזעקה נכשלה
 alarm_did_not_change=מצב האזעקה לא השתנה
 all_done=הכול בוצע
+all_off=כבה הכל
 all_controls=כל הבקרות
 always_on=תמיד פעיל
 arm_away=דריכה מחוץ לבית

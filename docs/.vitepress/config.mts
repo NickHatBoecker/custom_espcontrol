@@ -413,6 +413,7 @@ export default defineConfig({
           { text: 'Doors & Windows', link: '/card-types/doors-windows' },
           { text: 'Fans', link: '/card-types/fans' },
           { text: 'Flights', link: '/card-types/flights' },
+          { text: 'Lights On', link: '/card-types/lights-on' },
           { text: 'Open Doors & Windows', link: '/card-types/open-doors-windows' },
           { text: 'Waste Collection', link: '/card-types/waste-collection' },
           { text: 'Garage Door', link: '/card-types/garage-doors' },

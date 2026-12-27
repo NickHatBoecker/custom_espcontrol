@@ -5023,6 +5023,61 @@ export const CARD_CONTRACT_CARDS: Readonly<Record<string, CardTypeSpec>> = {
       "options": ""
     }
   },
+  "lights_on": {
+    "label": "Lights On",
+    "allowInSubpage": true,
+    "domains": [
+      "sensor"
+    ],
+    "options": [],
+    "normalization": {
+      "fields": {
+        "entity": {
+          "policy": "keep"
+        },
+        "label": {
+          "policy": "keep"
+        },
+        "icon": {
+          "policy": "default_if_empty",
+          "value": "Lightbulb Off"
+        },
+        "icon_on": {
+          "policy": "default_if_empty",
+          "value": "Lightbulb Group"
+        },
+        "sensor": {
+          "policy": "clear"
+        },
+        "unit": {
+          "policy": "keep"
+        },
+        "type": {
+          "policy": "default",
+          "value": "lights_on"
+        },
+        "precision": {
+          "policy": "clear"
+        },
+        "options": {
+          "policy": "keep"
+        }
+      },
+      "unknownOptions": "drop",
+      "canonicalOptionOrder": []
+    },
+    "default": {
+      "entity": "",
+      "label": "",
+      "icon": "Lightbulb Off",
+      "icon_on": "Lightbulb Group",
+      "sensor": "",
+      "unit": "",
+      "type": "lights_on",
+      "precision": "",
+      "options": ""
+    }
+  },
   "waste_collection": {
     "label": "Waste Collection",
     "allowInSubpage": true,
@@ -5754,6 +5809,18 @@ export const CARD_RUNTIME_SPECS: Readonly<Record<string, CardRuntimeSpec>> = {
       "runtimeAllocation": true,
       "subpage": true
     }
+  },
+  "lights_on": {
+    "driver": "lights_on",
+    "capabilities": {
+      "informationOnly": false,
+      "subscriptions": true,
+      "actions": true,
+      "numericControl": false,
+      "modal": true,
+      "runtimeAllocation": true,
+      "subpage": true
+    }
   }
 };
 export const CARD_CONTRACT_MIGRATION_ALIASES: Readonly<Record<string, Partial<CardConfig>>> = {
@@ -5832,6 +5899,7 @@ export const CARD_CONTRACT_SUBPAGE_TYPE_CODES: Readonly<Record<string, string>> 
   "flights": "FL",
   "waste_collection": "WC",
   "open_entities": "OE",
+  "lights_on": "LO",
   "gpio_relay": "GR"
 };
 export const CARD_CONTRACT_SUBPAGE_TYPES_BY_CODE: Readonly<Record<string, string>> = {
@@ -5878,6 +5946,7 @@ export const CARD_CONTRACT_SUBPAGE_TYPES_BY_CODE: Readonly<Record<string, string
   "FL": "flights",
   "WC": "waste_collection",
   "OE": "open_entities",
+  "LO": "lights_on",
   "GR": "gpio_relay"
 };
 export const CARD_CONTRACT_LARGE_NUMBERS: Readonly<Record<string, LargeNumbersRule>> = {

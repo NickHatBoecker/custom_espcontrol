@@ -22,6 +22,7 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Akce alarmu selhala";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm se nezměnil";
   if (std::strcmp(text, "All done") == 0) return "Hotovo";
+  if (std::strcmp(text, "All off") == 0) return "Vše vypnout";
   if (std::strcmp(text, "All Controls") == 0) return "Všechny ovládací prvky";
   if (std::strcmp(text, "Always On") == 0) return "Vždy zapnuto";
   if (std::strcmp(text, "Arm Away") == 0) return "Zajistit pryč";
@@ -346,6 +347,7 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Alarmhandling mislykkedes";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarmen blev ikke ændret";
   if (std::strcmp(text, "All done") == 0) return "Færdig";
+  if (std::strcmp(text, "All off") == 0) return "Sluk alt";
   if (std::strcmp(text, "All Controls") == 0) return "Alle kontroller";
   if (std::strcmp(text, "Always On") == 0) return "Altid tændt";
   if (std::strcmp(text, "Arm Away") == 0) return "Aktiver ude";
@@ -661,6 +663,7 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Alarmaktion fehlgeschlagen";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm wurde nicht geändert";
   if (std::strcmp(text, "All done") == 0) return "Alles erledigt";
+  if (std::strcmp(text, "All off") == 0) return "Alle aus";
   if (std::strcmp(text, "All Controls") == 0) return "Alle Steuerungen";
   if (std::strcmp(text, "Always On") == 0) return "Immer an";
   if (std::strcmp(text, "Arm Away") == 0) return "Abwesend scharfschalten";
@@ -972,6 +975,7 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Acción de alarma fallida";
   if (std::strcmp(text, "Alarm did not change") == 0) return "La alarma no cambió";
   if (std::strcmp(text, "All done") == 0) return "Todo listo";
+  if (std::strcmp(text, "All off") == 0) return "Apagar todo";
   if (std::strcmp(text, "All Controls") == 0) return "Todos los controles";
   if (std::strcmp(text, "Always On") == 0) return "Siempre encendido";
   if (std::strcmp(text, "Arm Away") == 0) return "Armar fuera";
@@ -1296,6 +1300,7 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Hälytystoiminto epäonnistui";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Hälytys ei muuttunut";
   if (std::strcmp(text, "All done") == 0) return "Kaikki valmista";
+  if (std::strcmp(text, "All off") == 0) return "Kaikki pois";
   if (std::strcmp(text, "All Controls") == 0) return "Kaikki säätimet";
   if (std::strcmp(text, "Always On") == 0) return "Aina päällä";
   if (std::strcmp(text, "Arm Away") == 0) return "Viritä poissa";
@@ -1622,6 +1627,7 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Action d'alarme échouée";
   if (std::strcmp(text, "Alarm did not change") == 0) return "L'alarme n'a pas changé";
   if (std::strcmp(text, "All done") == 0) return "Terminé";
+  if (std::strcmp(text, "All off") == 0) return "Tout éteindre";
   if (std::strcmp(text, "All Controls") == 0) return "Toutes les commandes";
   if (std::strcmp(text, "Always On") == 0) return "Toujours activé";
   if (std::strcmp(text, "Arm Away") == 0) return "Armer absent";
@@ -1939,6 +1945,7 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "פעולת האזעקה נכשלה";
   if (std::strcmp(text, "Alarm did not change") == 0) return "מצב האזעקה לא השתנה";
   if (std::strcmp(text, "All done") == 0) return "הכול בוצע";
+  if (std::strcmp(text, "All off") == 0) return "כבה הכל";
   if (std::strcmp(text, "All Controls") == 0) return "כל הבקרות";
   if (std::strcmp(text, "Always On") == 0) return "תמיד פעיל";
   if (std::strcmp(text, "Arm Away") == 0) return "דריכה מחוץ לבית";
@@ -2270,6 +2277,7 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "A riasztási művelet sikertelen";
   if (std::strcmp(text, "Alarm did not change") == 0) return "A riasztó nem változott";
   if (std::strcmp(text, "All done") == 0) return "Minden kész";
+  if (std::strcmp(text, "All off") == 0) return "Mind ki";
   if (std::strcmp(text, "All Controls") == 0) return "Minden vezérlő";
   if (std::strcmp(text, "Always On") == 0) return "Mindig bekapcsolva";
   if (std::strcmp(text, "Arm Away") == 0) return "Élesítés távollétre";
@@ -2597,6 +2605,7 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Azione allarme non riuscita";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Allarme invariato";
   if (std::strcmp(text, "All done") == 0) return "Completato";
+  if (std::strcmp(text, "All off") == 0) return "Spegni tutto";
   if (std::strcmp(text, "All Controls") == 0) return "Tutti i controlli";
   if (std::strcmp(text, "Always On") == 0) return "Sempre acceso";
   if (std::strcmp(text, "Arm Away") == 0) return "Inserisci fuori casa";
@@ -2913,6 +2922,7 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Alarmhandling mislyktes";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarmen ble ikke endret";
   if (std::strcmp(text, "All done") == 0) return "Ferdig";
+  if (std::strcmp(text, "All off") == 0) return "Alt av";
   if (std::strcmp(text, "All Controls") == 0) return "Alle kontroller";
   if (std::strcmp(text, "Always On") == 0) return "Alltid på";
   if (std::strcmp(text, "Arm Away") == 0) return "Aktiver borte";
@@ -3231,6 +3241,7 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Alarmactie mislukt";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm is niet gewijzigd";
   if (std::strcmp(text, "All done") == 0) return "Alles gereed";
+  if (std::strcmp(text, "All off") == 0) return "Alles uit";
   if (std::strcmp(text, "All Controls") == 0) return "Alle bedieningselementen";
   if (std::strcmp(text, "Always On") == 0) return "Altijd aan";
   if (std::strcmp(text, "Arm Away") == 0) return "Inschakelen afwezig";
@@ -3548,6 +3559,7 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Akcja alarmu nie powiodła się";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm się nie zmienił";
   if (std::strcmp(text, "All done") == 0) return "Gotowe";
+  if (std::strcmp(text, "All off") == 0) return "Wyłącz wszystko";
   if (std::strcmp(text, "All Controls") == 0) return "Wszystkie elementy sterujące";
   if (std::strcmp(text, "Always On") == 0) return "Zawsze włączone";
   if (std::strcmp(text, "Arm Away") == 0) return "Uzbrój poza domem";
@@ -3871,6 +3883,7 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Ação do alarme falhou";
   if (std::strcmp(text, "Alarm did not change") == 0) return "O alarme não mudou";
   if (std::strcmp(text, "All done") == 0) return "Tudo pronto";
+  if (std::strcmp(text, "All off") == 0) return "Desligar tudo";
   if (std::strcmp(text, "All Controls") == 0) return "Todos os controles";
   if (std::strcmp(text, "Always On") == 0) return "Sempre ligado";
   if (std::strcmp(text, "Arm Away") == 0) return "Armar ausente";
@@ -4195,6 +4208,7 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Ação do alarme falhou";
   if (std::strcmp(text, "Alarm did not change") == 0) return "O alarme não mudou";
   if (std::strcmp(text, "All done") == 0) return "Tudo concluído";
+  if (std::strcmp(text, "All off") == 0) return "Desligar tudo";
   if (std::strcmp(text, "All Controls") == 0) return "Todos os controlos";
   if (std::strcmp(text, "Always On") == 0) return "Sempre ligado";
   if (std::strcmp(text, "Arm Away") == 0) return "Armar ausente";
@@ -4520,6 +4534,7 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Acțiunea alarmei a eșuat";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarma nu s-a schimbat";
   if (std::strcmp(text, "All done") == 0) return "Totul este gata";
+  if (std::strcmp(text, "All off") == 0) return "Oprește tot";
   if (std::strcmp(text, "All Controls") == 0) return "Toate comenzile";
   if (std::strcmp(text, "Always On") == 0) return "Mereu pornit";
   if (std::strcmp(text, "Arm Away") == 0) return "Armează plecat";
@@ -4843,6 +4858,7 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Не удалось выполнить действие сигнализации";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Сигнализация не изменилась";
   if (std::strcmp(text, "All done") == 0) return "Готово";
+  if (std::strcmp(text, "All off") == 0) return "Выключить всё";
   if (std::strcmp(text, "All Controls") == 0) return "Все элементы управления";
   if (std::strcmp(text, "Always On") == 0) return "Всегда включено";
   if (std::strcmp(text, "Arm Away") == 0) return "Поставить (Вне дома)";
@@ -5172,6 +5188,7 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Akcia alarmu zlyhala";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm sa nezmenil";
   if (std::strcmp(text, "All done") == 0) return "Hotovo";
+  if (std::strcmp(text, "All off") == 0) return "Všetko vypnúť";
   if (std::strcmp(text, "All Controls") == 0) return "Všetky ovládacie prvky";
   if (std::strcmp(text, "Always On") == 0) return "Vždy zapnuté";
   if (std::strcmp(text, "Arm Away") == 0) return "Zabezpečiť preč";
@@ -5497,6 +5514,7 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Dejanje alarma ni uspelo";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm se ni spremenil";
   if (std::strcmp(text, "All done") == 0) return "Vse opravljeno";
+  if (std::strcmp(text, "All off") == 0) return "Izklopi vse";
   if (std::strcmp(text, "All Controls") == 0) return "Vsi kontrolniki";
   if (std::strcmp(text, "Always On") == 0) return "Vedno vklopljeno";
   if (std::strcmp(text, "Arm Away") == 0) return "Vklopi odsotnost";
@@ -5820,6 +5838,7 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Larmåtgärd misslyckades";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Larmet ändrades inte";
   if (std::strcmp(text, "All done") == 0) return "Klart";
+  if (std::strcmp(text, "All off") == 0) return "Släck allt";
   if (std::strcmp(text, "All Controls") == 0) return "Alla kontroller";
   if (std::strcmp(text, "Always On") == 0) return "Alltid på";
   if (std::strcmp(text, "Arm Away") == 0) return "Larma borta";
@@ -6138,6 +6157,7 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Alarm eylemi başarısız oldu";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Alarm değişmedi";
   if (std::strcmp(text, "All done") == 0) return "Her şey tamam";
+  if (std::strcmp(text, "All off") == 0) return "Tümünü kapat";
   if (std::strcmp(text, "All Controls") == 0) return "Tüm kontroller";
   if (std::strcmp(text, "Always On") == 0) return "Her zaman açık";
   if (std::strcmp(text, "Arm Away") == 0) return "Uzakta kur";
@@ -6466,6 +6486,7 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Alarm action failed") == 0) return "Дію сигналізації не виконано";
   if (std::strcmp(text, "Alarm did not change") == 0) return "Сигналізація не змінилася";
   if (std::strcmp(text, "All done") == 0) return "Усе готово";
+  if (std::strcmp(text, "All off") == 0) return "Вимкнути все";
   if (std::strcmp(text, "All Controls") == 0) return "Усі елементи керування";
   if (std::strcmp(text, "Always On") == 0) return "Завжди увімкнено";
   if (std::strcmp(text, "Arm Away") == 0) return "Увімкнути охорону поза домом";
@@ -6797,6 +6818,7 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarm action failed";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm did not change";
   if (std::strcmp(key, "all_done") == 0) return "All done";
+  if (std::strcmp(key, "all_off") == 0) return "All off";
   if (std::strcmp(key, "all_controls") == 0) return "All Controls";
   if (std::strcmp(key, "always_on") == 0) return "Always On";
   if (std::strcmp(key, "arm_away") == 0) return "Arm Away";
@@ -7137,6 +7159,7 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Akce alarmu selhala";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm se nezměnil";
   if (std::strcmp(key, "all_done") == 0) return "Hotovo";
+  if (std::strcmp(key, "all_off") == 0) return "Vše vypnout";
   if (std::strcmp(key, "all_controls") == 0) return "Všechny ovládací prvky";
   if (std::strcmp(key, "always_on") == 0) return "Vždy zapnuto";
   if (std::strcmp(key, "arm_away") == 0) return "Zajistit pryč";
@@ -7469,6 +7492,7 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarmhandling mislykkedes";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarmen blev ikke ændret";
   if (std::strcmp(key, "all_done") == 0) return "Færdig";
+  if (std::strcmp(key, "all_off") == 0) return "Sluk alt";
   if (std::strcmp(key, "all_controls") == 0) return "Alle kontroller";
   if (std::strcmp(key, "always_on") == 0) return "Altid tændt";
   if (std::strcmp(key, "arm_away") == 0) return "Aktiver ude";
@@ -7790,6 +7814,7 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarmaktion fehlgeschlagen";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm wurde nicht geändert";
   if (std::strcmp(key, "all_done") == 0) return "Alles erledigt";
+  if (std::strcmp(key, "all_off") == 0) return "Alle aus";
   if (std::strcmp(key, "all_controls") == 0) return "Alle Steuerungen";
   if (std::strcmp(key, "always_on") == 0) return "Immer an";
   if (std::strcmp(key, "arm_away") == 0) return "Abwesend scharfschalten";
@@ -8107,6 +8132,7 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Acción de alarma fallida";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "La alarma no cambió";
   if (std::strcmp(key, "all_done") == 0) return "Todo listo";
+  if (std::strcmp(key, "all_off") == 0) return "Apagar todo";
   if (std::strcmp(key, "all_controls") == 0) return "Todos los controles";
   if (std::strcmp(key, "always_on") == 0) return "Siempre encendido";
   if (std::strcmp(key, "arm_away") == 0) return "Armar fuera";
@@ -8438,6 +8464,7 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Hälytystoiminto epäonnistui";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Hälytys ei muuttunut";
   if (std::strcmp(key, "all_done") == 0) return "Kaikki valmista";
+  if (std::strcmp(key, "all_off") == 0) return "Kaikki pois";
   if (std::strcmp(key, "all_controls") == 0) return "Kaikki säätimet";
   if (std::strcmp(key, "always_on") == 0) return "Aina päällä";
   if (std::strcmp(key, "arm_away") == 0) return "Viritä poissa";
@@ -8772,6 +8799,7 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Action d'alarme échouée";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "L'alarme n'a pas changé";
   if (std::strcmp(key, "all_done") == 0) return "Terminé";
+  if (std::strcmp(key, "all_off") == 0) return "Tout éteindre";
   if (std::strcmp(key, "all_controls") == 0) return "Toutes les commandes";
   if (std::strcmp(key, "always_on") == 0) return "Toujours activé";
   if (std::strcmp(key, "arm_away") == 0) return "Armer absent";
@@ -9096,6 +9124,7 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "פעולת האזעקה נכשלה";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "מצב האזעקה לא השתנה";
   if (std::strcmp(key, "all_done") == 0) return "הכול בוצע";
+  if (std::strcmp(key, "all_off") == 0) return "כבה הכל";
   if (std::strcmp(key, "all_controls") == 0) return "כל הבקרות";
   if (std::strcmp(key, "always_on") == 0) return "תמיד פעיל";
   if (std::strcmp(key, "arm_away") == 0) return "דריכה מחוץ לבית";
@@ -9435,6 +9464,7 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "A riasztási művelet sikertelen";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "A riasztó nem változott";
   if (std::strcmp(key, "all_done") == 0) return "Minden kész";
+  if (std::strcmp(key, "all_off") == 0) return "Mind ki";
   if (std::strcmp(key, "all_controls") == 0) return "Minden vezérlő";
   if (std::strcmp(key, "always_on") == 0) return "Mindig bekapcsolva";
   if (std::strcmp(key, "arm_away") == 0) return "Élesítés távollétre";
@@ -9770,6 +9800,7 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Azione allarme non riuscita";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Allarme invariato";
   if (std::strcmp(key, "all_done") == 0) return "Completato";
+  if (std::strcmp(key, "all_off") == 0) return "Spegni tutto";
   if (std::strcmp(key, "all_controls") == 0) return "Tutti i controlli";
   if (std::strcmp(key, "always_on") == 0) return "Sempre acceso";
   if (std::strcmp(key, "arm_away") == 0) return "Inserisci fuori casa";
@@ -10093,6 +10124,7 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarmhandling mislyktes";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarmen ble ikke endret";
   if (std::strcmp(key, "all_done") == 0) return "Ferdig";
+  if (std::strcmp(key, "all_off") == 0) return "Alt av";
   if (std::strcmp(key, "all_controls") == 0) return "Alle kontroller";
   if (std::strcmp(key, "always_on") == 0) return "Alltid på";
   if (std::strcmp(key, "arm_away") == 0) return "Aktiver borte";
@@ -10418,6 +10450,7 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarmactie mislukt";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm is niet gewijzigd";
   if (std::strcmp(key, "all_done") == 0) return "Alles gereed";
+  if (std::strcmp(key, "all_off") == 0) return "Alles uit";
   if (std::strcmp(key, "all_controls") == 0) return "Alle bedieningselementen";
   if (std::strcmp(key, "always_on") == 0) return "Altijd aan";
   if (std::strcmp(key, "arm_away") == 0) return "Inschakelen afwezig";
@@ -10739,6 +10772,7 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Akcja alarmu nie powiodła się";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm się nie zmienił";
   if (std::strcmp(key, "all_done") == 0) return "Gotowe";
+  if (std::strcmp(key, "all_off") == 0) return "Wyłącz wszystko";
   if (std::strcmp(key, "all_controls") == 0) return "Wszystkie elementy sterujące";
   if (std::strcmp(key, "always_on") == 0) return "Zawsze włączone";
   if (std::strcmp(key, "arm_away") == 0) return "Uzbrój poza domem";
@@ -11070,6 +11104,7 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Ação do alarme falhou";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "O alarme não mudou";
   if (std::strcmp(key, "all_done") == 0) return "Tudo pronto";
+  if (std::strcmp(key, "all_off") == 0) return "Desligar tudo";
   if (std::strcmp(key, "all_controls") == 0) return "Todos os controles";
   if (std::strcmp(key, "always_on") == 0) return "Sempre ligado";
   if (std::strcmp(key, "arm_away") == 0) return "Armar ausente";
@@ -11401,6 +11436,7 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Ação do alarme falhou";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "O alarme não mudou";
   if (std::strcmp(key, "all_done") == 0) return "Tudo concluído";
+  if (std::strcmp(key, "all_off") == 0) return "Desligar tudo";
   if (std::strcmp(key, "all_controls") == 0) return "Todos os controlos";
   if (std::strcmp(key, "always_on") == 0) return "Sempre ligado";
   if (std::strcmp(key, "arm_away") == 0) return "Armar ausente";
@@ -11733,6 +11769,7 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Acțiunea alarmei a eșuat";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarma nu s-a schimbat";
   if (std::strcmp(key, "all_done") == 0) return "Totul este gata";
+  if (std::strcmp(key, "all_off") == 0) return "Oprește tot";
   if (std::strcmp(key, "all_controls") == 0) return "Toate comenzile";
   if (std::strcmp(key, "always_on") == 0) return "Mereu pornit";
   if (std::strcmp(key, "arm_away") == 0) return "Armează plecat";
@@ -12064,6 +12101,7 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Не удалось выполнить действие сигнализации";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Сигнализация не изменилась";
   if (std::strcmp(key, "all_done") == 0) return "Готово";
+  if (std::strcmp(key, "all_off") == 0) return "Выключить всё";
   if (std::strcmp(key, "all_controls") == 0) return "Все элементы управления";
   if (std::strcmp(key, "always_on") == 0) return "Всегда включено";
   if (std::strcmp(key, "arm_away") == 0) return "Поставить (Вне дома)";
@@ -12401,6 +12439,7 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Akcia alarmu zlyhala";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm sa nezmenil";
   if (std::strcmp(key, "all_done") == 0) return "Hotovo";
+  if (std::strcmp(key, "all_off") == 0) return "Všetko vypnúť";
   if (std::strcmp(key, "all_controls") == 0) return "Všetky ovládacie prvky";
   if (std::strcmp(key, "always_on") == 0) return "Vždy zapnuté";
   if (std::strcmp(key, "arm_away") == 0) return "Zabezpečiť preč";
@@ -12734,6 +12773,7 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Dejanje alarma ni uspelo";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm se ni spremenil";
   if (std::strcmp(key, "all_done") == 0) return "Vse opravljeno";
+  if (std::strcmp(key, "all_off") == 0) return "Izklopi vse";
   if (std::strcmp(key, "all_controls") == 0) return "Vsi kontrolniki";
   if (std::strcmp(key, "always_on") == 0) return "Vedno vklopljeno";
   if (std::strcmp(key, "arm_away") == 0) return "Vklopi odsotnost";
@@ -13065,6 +13105,7 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Larmåtgärd misslyckades";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Larmet ändrades inte";
   if (std::strcmp(key, "all_done") == 0) return "Klart";
+  if (std::strcmp(key, "all_off") == 0) return "Släck allt";
   if (std::strcmp(key, "all_controls") == 0) return "Alla kontroller";
   if (std::strcmp(key, "always_on") == 0) return "Alltid på";
   if (std::strcmp(key, "arm_away") == 0) return "Larma borta";
@@ -13389,6 +13430,7 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Alarm eylemi başarısız oldu";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Alarm değişmedi";
   if (std::strcmp(key, "all_done") == 0) return "Her şey tamam";
+  if (std::strcmp(key, "all_off") == 0) return "Tümünü kapat";
   if (std::strcmp(key, "all_controls") == 0) return "Tüm kontroller";
   if (std::strcmp(key, "always_on") == 0) return "Her zaman açık";
   if (std::strcmp(key, "arm_away") == 0) return "Uzakta kur";
@@ -13725,6 +13767,7 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "alarm_action_failed") == 0) return "Дію сигналізації не виконано";
   if (std::strcmp(key, "alarm_did_not_change") == 0) return "Сигналізація не змінилася";
   if (std::strcmp(key, "all_done") == 0) return "Усе готово";
+  if (std::strcmp(key, "all_off") == 0) return "Вимкнути все";
   if (std::strcmp(key, "all_controls") == 0) return "Усі елементи керування";
   if (std::strcmp(key, "always_on") == 0) return "Завжди увімкнено";
   if (std::strcmp(key, "arm_away") == 0) return "Увімкнути охорону поза домом";

@@ -92,6 +92,7 @@
       "flights": "product/v2/cards/flights.json",
       "waste_collection": "product/v2/cards/waste_collection.json",
       "open_entities": "product/v2/cards/open_entities.json",
+      "lights_on": "product/v2/cards/lights_on.json",
       "gpio_relay": "product/v2/cards/gpio_relay.json"
     },
     "devices": {
