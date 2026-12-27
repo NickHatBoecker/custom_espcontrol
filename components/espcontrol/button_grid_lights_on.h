@@ -137,6 +137,7 @@ inline void lights_on_add_row(lv_obj_t *list, const std::string &name, bool swit
     row, ui.row_h, LIGHTS_ON_OFF_GLYPH, ctx->icon_font,
     ctx->accent_color, ctx->accent_color, ctx->width_compensation_percent);
   if (!off) return;
+  control_modal_apply_readable_content_foreground(off, readable_text_color_for_bg(ctx->accent_color));
   lv_obj_align(off, LV_ALIGN_RIGHT_MID, 0, 0);
   lv_obj_add_event_cb(off, [](lv_event_t *event) {
     const auto index = static_cast<size_t>(reinterpret_cast<uintptr_t>(lv_event_get_user_data(event)));
@@ -230,6 +231,7 @@ inline void lights_on_open_modal(LightsOnCardCtx *ctx) {
   lv_obj_t *all_off = control_modal_create_text_button(
     shell.panel, espcontrol_i18n("All off"), shell.content_w, shell.content_w / 2,
     row_h, row_h / 2, ctx->accent_color, ctx->label_font);
+  control_modal_apply_readable_content_foreground(all_off, readable_text_color_for_bg(ctx->accent_color));
   lv_obj_align(all_off, LV_ALIGN_BOTTOM_MID, 0, -layout.inset);
   lv_obj_add_event_cb(all_off, [](lv_event_t *) {
     LightsOnCardCtx *active = lights_on_modal_ui().active;
