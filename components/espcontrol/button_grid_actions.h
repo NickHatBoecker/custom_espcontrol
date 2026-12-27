@@ -926,6 +926,8 @@ inline bool wifi_qr_driver_handle_main_click(
     const Context &context, const ParsedCfg &config, lv_obj_t *button);
 inline bool waste_driver_handle_main_click(
     const Context &context, const ParsedCfg &config, lv_obj_t *button);
+inline bool open_entities_driver_handle_main_click(
+    const Context &context, const ParsedCfg &config, lv_obj_t *button);
 inline bool light_control_driver_handle_main_click(
     const Context &context, const ParsedCfg &config, lv_obj_t *button);
 inline bool fan_control_driver_handle_main_click(
@@ -953,6 +955,7 @@ inline void handle_button_click(const std::string &cfg, int slot_num,
   if (espcontrol::cards::weather_driver_handle_main_click(context, p, btn_obj)) return;
   if (espcontrol::cards::timer_driver_handle_main_click(context, p, btn_obj)) return;
   if (espcontrol::cards::waste_driver_handle_main_click(context, p, btn_obj)) return;
+  if (espcontrol::cards::open_entities_driver_handle_main_click(context, p, btn_obj)) return;
   if (espcontrol::cards::basic_action_driver_handle_main_click(
         context, p, slot_num, btn_obj)) return;
   if (espcontrol::cards::numeric_selectable_driver_handle_main_click(

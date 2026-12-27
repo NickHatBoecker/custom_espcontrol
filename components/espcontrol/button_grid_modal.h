@@ -58,6 +58,7 @@ inline ControlModalDefinition control_modal_definition(ControlModalKind kind) {
     case ControlModalKind::OPTION_SELECT:
     case ControlModalKind::FAN_PRESET:
     case ControlModalKind::WASTE_COLLECTION:
+    case ControlModalKind::OPEN_ENTITIES:
       return {ControlModalPresentation::LIST, ControlModalChrome::CLOSE,
               ControlModalDismissPolicy::DISMISS};
     case ControlModalKind::WEATHER_FORECAST:

@@ -163,6 +163,9 @@ class CardEmitter {
       case Driver::WASTE_COLLECTION:
         return !starts(config.entity, "sensor.") ||
                (pair(config.entity) && attributes(config.entity, {"days_until", "bins", "color"}));
+      case Driver::OPEN_ENTITIES:
+        return !starts(config.entity, "sensor.") ||
+               (pair(config.entity) && attributes(config.entity, {"open_names"}));
       case Driver::SENSOR: {
         if (sensor_card_local_sensor(config) || context.runtime.type == Type::LOCAL_SENSOR) return true;
         if (config.sensor.empty()) return true;

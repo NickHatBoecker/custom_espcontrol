@@ -194,6 +194,70 @@
       }
     },
     {
+      "name": "open_entities: default",
+      "sourceKind": "contract",
+      "sourceType": "open_entities",
+      "mode": "default",
+      "canonicalType": "open_entities",
+      "web": {
+        "registration": "open_entities",
+        "picker": {
+          "main": true,
+          "subpage": true,
+          "infoOnly": false
+        },
+        "preview": {
+          "available": true,
+          "fingerprint": "58edbb527270926d"
+        }
+      },
+      "firmware": {
+        "family": "OPEN_ENTITIES"
+      },
+      "lifecycle": {
+        "subscriptions": [
+          "state",
+          "attributes"
+        ],
+        "actions": [
+          "modal"
+        ],
+        "modalOwner": "open_entities"
+      }
+    },
+    {
+      "name": "open_entities: custom icon",
+      "sourceKind": "contract",
+      "sourceType": "open_entities",
+      "mode": "custom icon",
+      "canonicalType": "open_entities",
+      "web": {
+        "registration": "open_entities",
+        "picker": {
+          "main": true,
+          "subpage": true,
+          "infoOnly": false
+        },
+        "preview": {
+          "available": true,
+          "fingerprint": "58edbb527270926d"
+        }
+      },
+      "firmware": {
+        "family": "OPEN_ENTITIES"
+      },
+      "lifecycle": {
+        "subscriptions": [
+          "state",
+          "attributes"
+        ],
+        "actions": [
+          "modal"
+        ],
+        "modalOwner": "open_entities"
+      }
+    },
+    {
       "name": "timer: countdown",
       "sourceKind": "contract",
       "sourceType": "timer",
