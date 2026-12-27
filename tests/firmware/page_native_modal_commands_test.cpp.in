@@ -507,6 +507,8 @@ using PageCoverModalFamily = TestModalFamily<ControlModalKind::COVER_CONTROL>;
 using PageFanControlModalFamily = TestModalFamily<ControlModalKind::FAN_CONTROL>;
 using PageFanPresetModalFamily = TestModalFamily<ControlModalKind::FAN_PRESET>;
 using PageOptionSelectModalFamily = TestModalFamily<ControlModalKind::OPTION_SELECT>;
+using PageWasteModalFamily = TestModalFamily<ControlModalKind::WASTE_COLLECTION>;
+using PageOpenEntitiesModalFamily = TestModalFamily<ControlModalKind::OPEN_ENTITIES>;
 using PageMediaVolumeModalFamily = TestModalFamily<ControlModalKind::MEDIA_VOLUME>;
 using PageMediaControlModalFamily = TestModalFamily<ControlModalKind::MEDIA_CONTROL>;
 template <ControlModalKind Kind>
@@ -621,10 +623,10 @@ void bank_composition() {
   busy = false;
   fail_install = ControlModalKind::MEDIA_CONTROL;
   assert(!bank.initialize(true) && !bank.ready() && !bank.prepare(f.store));
-  assert(installed_families > 0 && installed_families < 14);
+  assert(installed_families > 0 && installed_families < 16);
   fail_install = ControlModalKind::NONE;
   assert(bank.initialize(true) && bank.ready() && bank.maintenance_ready());
-  assert(installed_families == 14 && bank.initialize(true) && installed_families == 14);
+  assert(installed_families == 16 && bank.initialize(true) && installed_families == 16);
   const auto unit_refreshes = TestModalPort<ControlModalKind::WEATHER_FORECAST>::temperature_refreshes;
   bank.refresh_temperature_unit();
   assert(TestModalPort<ControlModalKind::WEATHER_FORECAST>::temperature_refreshes == unit_refreshes + 1);
@@ -688,7 +690,7 @@ void bank_composition() {
       assert(!live_contexts && !bank.runtime().memory().retired_contexts);
     }
   }
-  assert(peak_contexts == 1 && installed_families == 14);
+  assert(peak_contexts == 1 && installed_families == 16);
   // Offline local settings shares the owner without adopting the HA epoch.
   online = false;
   assert(bank.runtime().request_local({f.store.generation(), 1, 0}, ControlModalKind::NETWORK_STATUS));

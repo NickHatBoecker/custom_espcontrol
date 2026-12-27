@@ -86,6 +86,37 @@ void waste_collection_card(const DeviceUiLimits &limits) {
   assert(title() == "--");
 }
 
+void open_entities_card(const DeviceUiLimits &limits) {
+  const Fixture openings(limits, "sensor.open;Offen;Door;Door Open;;Fenster offen;open_entities");
+  PageCardDependencies dependencies;
+  Arena arena;
+  Subscriptions subscriptions;
+  PageEntityStateRuntime state(dependencies, arena, subscriptions, {32, 32, 2048});
+  assert(state.prepare(openings.store));
+  state.activate_prepared(openings.store);
+  BasicCardDefinition card;
+  // Saving is rejected on the panel when this fails.
+  assert(prepare_basic_card(openings.store, 0, card));
+  assert(card.kind == BasicCardKind::OPEN_ENTITIES && card.ha_input && card.active_color);
+  assert(card.icon == "Door" && card.icon_on == "Door Open");
+
+  auto view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "--") == 0 && !view.on && view.label == "Offen");
+  subscriptions.send("sensor.open", "", "0");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "0") == 0 && !view.on && view.label == "Offen" && view.unit.empty());
+  subscriptions.send("sensor.open", "", "1");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "1") == 0 && view.on && view.label == "Fenster offen");
+  subscriptions.send("sensor.open", "", "3");
+  view = read_basic_card(card, {17, 0}, state);
+  assert(std::strcmp(view.number, "3") == 0 && view.on && view.label == "Offen");
+  subscriptions.send("sensor.open", "open_names", "Bad\nTor");
+  assert(state.read_attribute({17, 0}, "sensor.open", "open_names").value == "Bad\nTor");
+  subscriptions.send("sensor.open", "", "unavailable");
+  assert(std::strcmp(read_basic_card(card, {17, 0}, state).number, "--") == 0);
+}
+
 void subpage_presets(const DeviceUiLimits &limits) {
   Fixture climate(limits, "climate.room;Heating;Thermostat;Auto;indicator;;subpage;;"
                          "subpage_kind=climate,label_display=actual,number_display=target");
@@ -2434,6 +2465,7 @@ int main() {
     climate_profile(limits);
     subpage_presets(limits);
     waste_collection_card(limits);
+    open_entities_card(limits);
     status_actions_profile(limits);
     control_profile(limits);
     indicator_eligibility(limits);

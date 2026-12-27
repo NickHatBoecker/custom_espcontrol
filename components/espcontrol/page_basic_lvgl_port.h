@@ -1137,6 +1137,7 @@ class PageBasicLvglPort final:public PageRendererPort {
           s.definition->definition.kind == BasicCardKind::FAN_PRESET ||
           s.definition->definition.kind == BasicCardKind::OPTION_SELECT ||
           s.definition->definition.kind == BasicCardKind::WASTE_COLLECTION ||
+          s.definition->definition.kind == BasicCardKind::OPEN_ENTITIES ||
           s.definition->definition.kind == BasicCardKind::COVER ||
           s.definition->definition.kind == BasicCardKind::FORECAST ||
           s.definition->definition.kind == BasicCardKind::MEDIA_ACTION ||
@@ -1252,6 +1253,7 @@ class PageBasicLvglPort final:public PageRendererPort {
           definition.kind == BasicCardKind::FAN_CONTROL || definition.kind == BasicCardKind::LIGHT ||
           definition.kind == BasicCardKind::LIGHT_TEMPERATURE ||
           definition.kind == BasicCardKind::COVER || definition.action_display == BasicActionDisplay::ICON ||
+          definition.kind == BasicCardKind::OPEN_ENTITIES ||
           definition.folder_mode == BasicFolderMode::ENTITY ||
           definition.folder_mode == BasicFolderMode::CLIMATE ||
           definition.folder_mode == BasicFolderMode::MOWER ||
@@ -1408,6 +1410,13 @@ class PageBasicLvglPort final:public PageRendererPort {
       lv_obj_align(w.icon, LV_ALIGN_BOTTOM_LEFT, 0, 0);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, false);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, false);
+    } else if (definition.kind == BasicCardKind::OPEN_ENTITIES) {
+      // Icon on the left, count on the right. bind() restores the container.
+      lv_obj_align(w.icon, LV_ALIGN_TOP_LEFT, 0, 0);
+      lv_obj_set_width(w.sensor_container, LV_SIZE_CONTENT);
+      lv_obj_align(w.sensor_container, LV_ALIGN_TOP_RIGHT, 0, 0);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, !glyph[0]);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, false);
     } else if (number) {
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, true);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, false);
@@ -1457,7 +1466,8 @@ class PageBasicLvglPort final:public PageRendererPort {
            definition.kind == BasicCardKind::CLOCK || definition.kind == BasicCardKind::CALENDAR ||
            definition.kind == BasicCardKind::STATUS || definition.kind == BasicCardKind::WEATHER ||
            definition.kind == BasicCardKind::FORECAST || definition.kind == BasicCardKind::FLIGHTS ||
-           definition.kind == BasicCardKind::WASTE_COLLECTION || definition.kind == BasicCardKind::IMAGE)
+           definition.kind == BasicCardKind::WASTE_COLLECTION || definition.kind == BasicCardKind::OPEN_ENTITIES ||
+           definition.kind == BasicCardKind::IMAGE)
             ? theme_.sensor_surface
             : theme_.surface;
     if(checked)background=definition.custom_on?correct(definition.on_color):definition.custom_off&&!definition.theme_active?correct(active_card_color(definition.off_color)):theme_.active;
@@ -3353,6 +3363,7 @@ class PageBasicLvglPort final:public PageRendererPort {
       case BasicCardKind::FAN_PRESET:
       case BasicCardKind::OPTION_SELECT:
       case BasicCardKind::WASTE_COLLECTION:
+      case BasicCardKind::OPEN_ENTITIES:
       case BasicCardKind::MEDIA_CONTROL:
       case BasicCardKind::MEDIA_COVER_ART:
       case BasicCardKind::FORECAST:
@@ -3543,7 +3554,8 @@ class PageBasicLvglPort final:public PageRendererPort {
         port->actions_.action(port->actions_.owner, origin);
     } else if ((definition.kind == BasicCardKind::FAN_PRESET ||
                 definition.kind == BasicCardKind::OPTION_SELECT ||
-                definition.kind == BasicCardKind::WASTE_COLLECTION) &&
+                definition.kind == BasicCardKind::WASTE_COLLECTION ||
+                definition.kind == BasicCardKind::OPEN_ENTITIES) &&
                port->actions_.control)
       port->actions_.control(port->actions_.owner, origin);
     else if (definition.kind == BasicCardKind::CLIMATE && port->actions_.climate)

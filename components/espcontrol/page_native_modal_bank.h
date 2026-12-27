@@ -13,6 +13,7 @@
 #include "page_modal_router.h"
 #include "page_native_modal_commands.h"
 #include "page_network_status_modal.h"
+#include "page_open_entities_modal.h"
 #include "page_option_select_modal.h"
 #include "page_waste_modal.h"
 #include "page_weather_modal.h"
@@ -27,6 +28,7 @@ struct PageNativeModalStyles {
   PageLegacyModalStyle<PageFanPresetModalFamily> fan_preset;
   PageLegacyModalStyle<PageOptionSelectModalFamily> options;
   PageLegacyModalStyle<PageWasteModalFamily> waste;
+  PageLegacyModalStyle<PageOpenEntitiesModalFamily> open_entities;
   PageLegacyModalStyle<PageMediaVolumeModalFamily> volume;
   PageLegacyModalStyle<PageMediaControlModalFamily> media;
   PageWeatherModalStyle weather;
@@ -37,7 +39,7 @@ struct PageNativeModalStyles {
   PageNetworkStatusStyle network;
   bool ready() const {
     return climate.resolve && light.resolve && cover.resolve && fan.resolve && fan_preset.resolve &&
-           options.resolve && waste.resolve && volume.resolve && media.resolve && weather.resolve && confirmation.resolve &&
+           options.resolve && waste.resolve && open_entities.resolve && volume.resolve && media.resolve && weather.resolve && confirmation.resolve &&
            alarm.resolve && image.resolve && wifi.resolve && network.resolve;
   }
 };
@@ -61,7 +63,7 @@ struct PageNativeModalOrigins {
 };
 
 // Borrowed sources/styles/validators belong to the application scene. No card
-// creates a family owner; all sixteen kinds share exactly one demanded opening.
+// creates a family owner; all seventeen kinds share exactly one demanded opening.
 // Construct the complete bank before initialize: constructors only store the
 // reference to runtime_ declared last, and never query it before construction.
 class PageNativeModalBank final : public PageRuntimeResources {
@@ -83,6 +85,7 @@ class PageNativeModalBank final : public PageRuntimeResources {
         fan_preset_(sources.allocator, sources.graph, styles.fan_preset, origins.owner, origins.grid),
         options_(sources.allocator, sources.graph, styles.options, origins.owner, origins.grid),
         waste_(sources.allocator, sources.graph, styles.waste, origins.owner, origins.grid),
+        open_entities_(sources.allocator, sources.graph, styles.open_entities, origins.owner, origins.grid),
         volume_(sources.allocator, sources.graph, styles.volume, origins.owner, origins.grid),
         media_(sources.allocator, sources.graph, styles.media, origins.owner, origins.grid),
         weather_(sources.allocator, sources.forecasts, styles.weather, origins.owner, origins.grid),
@@ -102,6 +105,7 @@ class PageNativeModalBank final : public PageRuntimeResources {
                   {ControlModalKind::FAN_PRESET, &fan_preset_},
                   {ControlModalKind::OPTION_SELECT, &options_},
                   {ControlModalKind::WASTE_COLLECTION, &waste_},
+                  {ControlModalKind::OPEN_ENTITIES, &open_entities_},
                   {ControlModalKind::MEDIA_VOLUME, &volume_},
                   {ControlModalKind::MEDIA_CONTROL, &media_},
                   {ControlModalKind::WEATHER_FORECAST, &weather_},
@@ -125,7 +129,7 @@ class PageNativeModalBank final : public PageRuntimeResources {
     initialized_ = climate_.install(runtime_) && light_.install(runtime_, true) &&
                    cover_.install(runtime_, true) && fan_.install(runtime_, true) &&
                    fan_preset_.install(runtime_, true) && options_.install(runtime_, true) &&
-                   waste_.install(runtime_, true) && volume_.install(runtime_, true) && media_.install(runtime_, true) &&
+                   waste_.install(runtime_, true) && open_entities_.install(runtime_, true) && volume_.install(runtime_, true) && media_.install(runtime_, true) &&
                    weather_.install(runtime_) && confirmation_modal_.install(runtime_, confirmation_, true) &&
                    alarm_modal_.install(runtime_, true) && image_.install(runtime_, true) &&
                    wifi_.install(runtime_, true) && network_.install(runtime_, true);
@@ -224,6 +228,7 @@ class PageNativeModalBank final : public PageRuntimeResources {
   PageLegacyModalPort<PageFanPresetModalFamily> fan_preset_;
   PageLegacyModalPort<PageOptionSelectModalFamily> options_;
   PageLegacyModalPort<PageWasteModalFamily> waste_;
+  PageLegacyModalPort<PageOpenEntitiesModalFamily> open_entities_;
   PageLegacyModalPort<PageMediaVolumeModalFamily> volume_;
   PageLegacyModalPort<PageMediaControlModalFamily> media_;
   PageWeatherModalPort weather_;
@@ -233,7 +238,7 @@ class PageNativeModalBank final : public PageRuntimeResources {
   PageWifiQrModalPort wifi_;
   PageNetworkStatusModalPort network_;
   PageNativeModalOrigins origins_;
-  PageModalRouter<16> router_;
+  PageModalRouter<17> router_;
   PageModalRuntime runtime_;
 };
 }  // namespace espcontrol::pages

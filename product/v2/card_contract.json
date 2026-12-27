@@ -90,7 +90,8 @@
       "wifi_qr",
       "timer",
       "flights",
-      "waste_collection"
+      "waste_collection",
+      "open_entities"
     ],
     "capabilities": [
       "informationOnly",
@@ -682,6 +683,18 @@
       },
       "waste_collection": {
         "driver": "waste_collection",
+        "capabilities": {
+          "informationOnly": false,
+          "subscriptions": true,
+          "actions": true,
+          "numericControl": false,
+          "modal": true,
+          "runtimeAllocation": true,
+          "subpage": true
+        }
+      },
+      "open_entities": {
+        "driver": "open_entities",
         "capabilities": {
           "informationOnly": false,
           "subscriptions": true,
@@ -5471,6 +5484,61 @@
         "options": ""
       }
     },
+    "open_entities": {
+      "label": "Open Doors & Windows",
+      "allowInSubpage": true,
+      "domains": [
+        "sensor"
+      ],
+      "options": [],
+      "normalization": {
+        "fields": {
+          "entity": {
+            "policy": "keep"
+          },
+          "label": {
+            "policy": "keep"
+          },
+          "icon": {
+            "policy": "default_if_empty",
+            "value": "Door"
+          },
+          "icon_on": {
+            "policy": "default_if_empty",
+            "value": "Door Open"
+          },
+          "sensor": {
+            "policy": "clear"
+          },
+          "unit": {
+            "policy": "keep"
+          },
+          "type": {
+            "policy": "default",
+            "value": "open_entities"
+          },
+          "precision": {
+            "policy": "clear"
+          },
+          "options": {
+            "policy": "keep"
+          }
+        },
+        "unknownOptions": "drop",
+        "canonicalOptionOrder": []
+      },
+      "default": {
+        "entity": "",
+        "label": "",
+        "icon": "Door",
+        "icon_on": "Door Open",
+        "sensor": "",
+        "unit": "",
+        "type": "open_entities",
+        "precision": "",
+        "options": ""
+      }
+    },
     "waste_collection": {
       "label": "Waste Collection",
       "allowInSubpage": true,
@@ -5880,6 +5948,7 @@
     "subpage": "G",
     "flights": "FL",
     "waste_collection": "WC",
+    "open_entities": "OE",
     "gpio_relay": "GR"
   }
 }

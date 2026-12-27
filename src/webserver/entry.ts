@@ -112,6 +112,7 @@ import { registerAlarmCardTypes } from "./cards/alarm";
 import { registerTimerCardTypes } from "./cards/timer";
 import { registerFlightsCardTypes } from "./cards/flights";
 import { registerWasteCollectionCardTypes } from "./cards/waste_collection";
+import { registerOpenEntitiesCardTypes } from "./cards/open_entities";
 import { registerCalendarCardTypes } from "./cards/calendar";
 import { registerClimateCardTypes } from "./cards/climate";
 import { registerClockCardTypes } from "./cards/clock";
@@ -169,6 +170,7 @@ function registerCards(context: ApplicationContext) {
   registerTimerCardTypes(registry, fields);
   registerFlightsCardTypes(registry, cardUi);
   registerWasteCollectionCardTypes(registry, cardUi);
+  registerOpenEntitiesCardTypes(registry, cardUi);
   registerCalendarCardTypes(registry, context.configuration.dateTimeOptions, fields);
   registerClimateCardTypes(
     registry,

@@ -4968,6 +4968,61 @@ export const CARD_CONTRACT_CARDS: Readonly<Record<string, CardTypeSpec>> = {
       "options": ""
     }
   },
+  "open_entities": {
+    "label": "Open Doors & Windows",
+    "allowInSubpage": true,
+    "domains": [
+      "sensor"
+    ],
+    "options": [],
+    "normalization": {
+      "fields": {
+        "entity": {
+          "policy": "keep"
+        },
+        "label": {
+          "policy": "keep"
+        },
+        "icon": {
+          "policy": "default_if_empty",
+          "value": "Door"
+        },
+        "icon_on": {
+          "policy": "default_if_empty",
+          "value": "Door Open"
+        },
+        "sensor": {
+          "policy": "clear"
+        },
+        "unit": {
+          "policy": "keep"
+        },
+        "type": {
+          "policy": "default",
+          "value": "open_entities"
+        },
+        "precision": {
+          "policy": "clear"
+        },
+        "options": {
+          "policy": "keep"
+        }
+      },
+      "unknownOptions": "drop",
+      "canonicalOptionOrder": []
+    },
+    "default": {
+      "entity": "",
+      "label": "",
+      "icon": "Door",
+      "icon_on": "Door Open",
+      "sensor": "",
+      "unit": "",
+      "type": "open_entities",
+      "precision": "",
+      "options": ""
+    }
+  },
   "waste_collection": {
     "label": "Waste Collection",
     "allowInSubpage": true,
@@ -5687,6 +5742,18 @@ export const CARD_RUNTIME_SPECS: Readonly<Record<string, CardRuntimeSpec>> = {
       "runtimeAllocation": true,
       "subpage": true
     }
+  },
+  "open_entities": {
+    "driver": "open_entities",
+    "capabilities": {
+      "informationOnly": false,
+      "subscriptions": true,
+      "actions": true,
+      "numericControl": false,
+      "modal": true,
+      "runtimeAllocation": true,
+      "subpage": true
+    }
   }
 };
 export const CARD_CONTRACT_MIGRATION_ALIASES: Readonly<Record<string, Partial<CardConfig>>> = {
@@ -5764,6 +5831,7 @@ export const CARD_CONTRACT_SUBPAGE_TYPE_CODES: Readonly<Record<string, string>> 
   "subpage": "G",
   "flights": "FL",
   "waste_collection": "WC",
+  "open_entities": "OE",
   "gpio_relay": "GR"
 };
 export const CARD_CONTRACT_SUBPAGE_TYPES_BY_CODE: Readonly<Record<string, string>> = {
@@ -5809,6 +5877,7 @@ export const CARD_CONTRACT_SUBPAGE_TYPES_BY_CODE: Readonly<Record<string, string
   "G": "subpage",
   "FL": "flights",
   "WC": "waste_collection",
+  "OE": "open_entities",
   "GR": "gpio_relay"
 };
 export const CARD_CONTRACT_LARGE_NUMBERS: Readonly<Record<string, LargeNumbersRule>> = {

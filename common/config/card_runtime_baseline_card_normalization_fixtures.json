@@ -90,6 +90,36 @@
     }
   },
   {
+    "name": "open_entities: default",
+    "input": "~sensor.open_openings,,Door,Door%20Open,,,open_entities,,",
+    "expected": {
+      "entity": "sensor.open_openings",
+      "label": "",
+      "icon": "Door",
+      "icon_on": "Door Open",
+      "sensor": "",
+      "unit": "",
+      "type": "open_entities",
+      "precision": "",
+      "options": ""
+    }
+  },
+  {
+    "name": "open_entities: custom icon",
+    "input": "~sensor.open_openings,,Garage,Door%20Open,,,open_entities,,",
+    "expected": {
+      "entity": "sensor.open_openings",
+      "label": "",
+      "icon": "Garage",
+      "icon_on": "Door Open",
+      "sensor": "",
+      "unit": "",
+      "type": "open_entities",
+      "precision": "",
+      "options": ""
+    }
+  },
+  {
     "name": "timer: countdown",
     "input": "~timer.example,,Auto,Auto,,3,timer,,",
     "expected": {

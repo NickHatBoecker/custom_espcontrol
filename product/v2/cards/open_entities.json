@@ -1,0 +1,55 @@
+{
+  "label": "Open Doors & Windows",
+  "allowInSubpage": true,
+  "domains": [
+    "sensor"
+  ],
+  "options": [],
+  "normalization": {
+    "fields": {
+      "entity": {
+        "policy": "keep"
+      },
+      "label": {
+        "policy": "keep"
+      },
+      "icon": {
+        "policy": "default_if_empty",
+        "value": "Door"
+      },
+      "icon_on": {
+        "policy": "default_if_empty",
+        "value": "Door Open"
+      },
+      "sensor": {
+        "policy": "clear"
+      },
+      "unit": {
+        "policy": "keep"
+      },
+      "type": {
+        "policy": "default",
+        "value": "open_entities"
+      },
+      "precision": {
+        "policy": "clear"
+      },
+      "options": {
+        "policy": "keep"
+      }
+    },
+    "unknownOptions": "drop",
+    "canonicalOptionOrder": []
+  },
+  "default": {
+    "entity": "",
+    "label": "",
+    "icon": "Door",
+    "icon_on": "Door Open",
+    "sensor": "",
+    "unit": "",
+    "type": "open_entities",
+    "precision": "",
+    "options": ""
+  }
+}

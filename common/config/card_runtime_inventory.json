@@ -3,7 +3,7 @@
   "lifecycleVocabulary": {
     "subscriptions": ["none", "state", "attributes", "local", "time", "action_response", "http"],
     "actions": ["none", "home_assistant_service", "local", "http", "navigation", "modal"],
-    "modalOwners": ["none", "alarm", "climate", "cover", "image", "media", "wifi_qr", "weather", "waste_collection"]
+    "modalOwners": ["none", "alarm", "climate", "cover", "image", "media", "wifi_qr", "weather", "waste_collection", "open_entities"]
   },
   "types": {
     "flights": {
@@ -79,6 +79,37 @@
           "config": {
             "entity": "sensor.mullabfuhr",
             "icon": "Recycle"
+          }
+        }
+      ]
+    },
+    "open_entities": {
+      "classification": "canonical",
+      "canonicalType": "open_entities",
+      "webRegistration": "open_entities",
+      "firmwareFamily": "OPEN_ENTITIES",
+      "lifecycle": {
+        "subscriptions": [
+          "state",
+          "attributes"
+        ],
+        "actions": [
+          "modal"
+        ],
+        "modalOwner": "open_entities"
+      },
+      "modes": [
+        {
+          "name": "default",
+          "config": {
+            "entity": "sensor.open_openings"
+          }
+        },
+        {
+          "name": "custom icon",
+          "config": {
+            "entity": "sensor.open_openings",
+            "icon": "Garage"
           }
         }
       ]
