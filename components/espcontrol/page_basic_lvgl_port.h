@@ -89,6 +89,8 @@ struct PageBasicActions {
   void (*climate)(void *,PageBindingToken){nullptr};
   void (*action)(void *,PageBindingToken){nullptr};
   void (*control)(void *,PageBindingToken){nullptr};
+  // Comma separated entity ids.
+  void (*turn_off)(void *,PageBindingToken,std::string_view entities){nullptr};
   void (*forecast)(void *,PageBindingToken){nullptr};
   void (*media)(void*, PageBindingToken, uint32_t pressed_connection){nullptr};
   void (*seek)(void*, PageBindingToken, PageMediaSeekProof, uint8_t percent, float duration){nullptr};
@@ -1138,6 +1140,7 @@ class PageBasicLvglPort final:public PageRendererPort {
           s.definition->definition.kind == BasicCardKind::OPTION_SELECT ||
           s.definition->definition.kind == BasicCardKind::WASTE_COLLECTION ||
           s.definition->definition.kind == BasicCardKind::OPEN_ENTITIES ||
+          s.definition->definition.kind == BasicCardKind::LIGHTS_ON ||
           s.definition->definition.kind == BasicCardKind::COVER ||
           s.definition->definition.kind == BasicCardKind::FORECAST ||
           s.definition->definition.kind == BasicCardKind::MEDIA_ACTION ||
@@ -1254,6 +1257,7 @@ class PageBasicLvglPort final:public PageRendererPort {
           definition.kind == BasicCardKind::LIGHT_TEMPERATURE ||
           definition.kind == BasicCardKind::COVER || definition.action_display == BasicActionDisplay::ICON ||
           definition.kind == BasicCardKind::OPEN_ENTITIES ||
+          definition.kind == BasicCardKind::LIGHTS_ON ||
           definition.folder_mode == BasicFolderMode::ENTITY ||
           definition.folder_mode == BasicFolderMode::CLIMATE ||
           definition.folder_mode == BasicFolderMode::MOWER ||
@@ -1410,7 +1414,8 @@ class PageBasicLvglPort final:public PageRendererPort {
       lv_obj_align(w.icon, LV_ALIGN_BOTTOM_LEFT, 0, 0);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, false);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, false);
-    } else if (definition.kind == BasicCardKind::OPEN_ENTITIES) {
+    } else if (definition.kind == BasicCardKind::OPEN_ENTITIES ||
+               definition.kind == BasicCardKind::LIGHTS_ON) {
       // Icon on the left, count on the right. bind() restores the container.
       lv_obj_align(w.icon, LV_ALIGN_TOP_LEFT, 0, 0);
       lv_obj_set_width(w.sensor_container, LV_SIZE_CONTENT);
@@ -1467,7 +1472,7 @@ class PageBasicLvglPort final:public PageRendererPort {
            definition.kind == BasicCardKind::STATUS || definition.kind == BasicCardKind::WEATHER ||
            definition.kind == BasicCardKind::FORECAST || definition.kind == BasicCardKind::FLIGHTS ||
            definition.kind == BasicCardKind::WASTE_COLLECTION || definition.kind == BasicCardKind::OPEN_ENTITIES ||
-           definition.kind == BasicCardKind::IMAGE)
+           definition.kind == BasicCardKind::LIGHTS_ON || definition.kind == BasicCardKind::IMAGE)
             ? theme_.sensor_surface
             : theme_.surface;
     if(checked)background=definition.custom_on?correct(definition.on_color):definition.custom_off&&!definition.theme_active?correct(active_card_color(definition.off_color)):theme_.active;
@@ -3342,6 +3347,11 @@ class PageBasicLvglPort final:public PageRendererPort {
       port->paint(shell->index, shell->token);
       return;
     }
+    if (code == LV_EVENT_LONG_PRESSED && shell->definition &&
+        shell->definition->definition.kind == BasicCardKind::LIGHTS_ON) {
+      port->turn_lights_off(*shell);
+      return;
+    }
     if (code != LV_EVENT_CLICKED)
       return;
     port->click(*shell);
@@ -3431,6 +3441,20 @@ class PageBasicLvglPort final:public PageRendererPort {
         shell->pending_target = -1;
       shell->gesture_connection = port->timer_->connection_generation();
     }
+  }
+  // Holding the card switches every listed light off. Consuming the press token
+  // keeps the CLICKED that follows the release from opening the popup too.
+  void turn_lights_off(Shell &item) {
+    const auto origin = item.pressed;
+    item.pressed = {};
+    if (!same(origin, item.token) || !actions_.valid || !actions_.valid(actions_.owner, origin) ||
+        item.button_press_connection != state_.connection_generation())
+      return;
+    const auto lights = state_.read_attribute(
+        {origin.configuration, origin.card}, item.definition->definition.entity, "on_lights");
+    if (lights.status != PageEntityStatus::AVAILABLE || !actions_.turn_off) return;
+    const std::string entities = lights_on::entity_list(lights.value);
+    if (!entities.empty()) actions_.turn_off(actions_.owner, origin, entities);
   }
   void click(Shell &item) {
     auto *shell = &item;
@@ -3567,7 +3591,8 @@ class PageBasicLvglPort final:public PageRendererPort {
     } else if ((definition.kind == BasicCardKind::FAN_PRESET ||
                 definition.kind == BasicCardKind::OPTION_SELECT ||
                 definition.kind == BasicCardKind::WASTE_COLLECTION ||
-                definition.kind == BasicCardKind::OPEN_ENTITIES) &&
+                definition.kind == BasicCardKind::OPEN_ENTITIES ||
+                definition.kind == BasicCardKind::LIGHTS_ON) &&
                port->actions_.control)
       port->actions_.control(port->actions_.owner, origin);
     else if (definition.kind == BasicCardKind::CLIMATE && port->actions_.climate)

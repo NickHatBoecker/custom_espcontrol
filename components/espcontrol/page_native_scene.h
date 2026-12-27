@@ -42,6 +42,7 @@ public:
   PAGE_NATIVE_STYLE(PageOptionSelectModalEnvironment);
   PAGE_NATIVE_STYLE(PageWasteModalEnvironment);
   PAGE_NATIVE_STYLE(PageOpenEntitiesModalEnvironment);
+  PAGE_NATIVE_STYLE(PageLightsOnModalEnvironment);
   PAGE_NATIVE_STYLE(PageMediaVolumeModalEnvironment);
   PAGE_NATIVE_STYLE(PageMediaControlModalEnvironment);
   PAGE_NATIVE_STYLE(PageWeatherModalStyle);
@@ -1281,6 +1282,10 @@ private:
       self(o).open(t, ControlModalKind::CLIMATE);
     };
     a.control = [](void *o, PageBindingToken t) { self(o).open(t); };
+    a.turn_off = [](void *, PageBindingToken, std::string_view entities) {
+      if (!espcontrol::screensaver_pin().locked())
+        ha_send_entity_action(std::string(entities), "homeassistant.turn_off");
+    };
     a.forecast = [](void *o, PageBindingToken t) {
       self(o).open(t, ControlModalKind::WEATHER_FORECAST);
     };
@@ -1396,6 +1401,7 @@ private:
     PAGE_NATIVE_RESOLVER(options, PageOptionSelectModalEnvironment);
     PAGE_NATIVE_RESOLVER(waste, PageWasteModalEnvironment);
     PAGE_NATIVE_RESOLVER(open_entities, PageOpenEntitiesModalEnvironment);
+    PAGE_NATIVE_RESOLVER(lights_on, PageLightsOnModalEnvironment);
     PAGE_NATIVE_RESOLVER(volume, PageMediaVolumeModalEnvironment);
     PAGE_NATIVE_RESOLVER(weather, PageWeatherModalStyle);
     PAGE_NATIVE_RESOLVER(confirmation, PageConfirmationModalEnvironment);

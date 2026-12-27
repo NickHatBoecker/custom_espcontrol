@@ -120,6 +120,36 @@
     }
   },
   {
+    "name": "lights_on: default",
+    "input": "~sensor.lights_on,,Lightbulb%20Off,Lightbulb%20Group,,,lights_on,,",
+    "expected": {
+      "entity": "sensor.lights_on",
+      "label": "",
+      "icon": "Lightbulb Off",
+      "icon_on": "Lightbulb Group",
+      "sensor": "",
+      "unit": "",
+      "type": "lights_on",
+      "precision": "",
+      "options": ""
+    }
+  },
+  {
+    "name": "lights_on: custom icon",
+    "input": "~sensor.lights_on,,Lamp,Lightbulb%20Group,,,lights_on,,",
+    "expected": {
+      "entity": "sensor.lights_on",
+      "label": "",
+      "icon": "Lamp",
+      "icon_on": "Lightbulb Group",
+      "sensor": "",
+      "unit": "",
+      "type": "lights_on",
+      "precision": "",
+      "options": ""
+    }
+  },
+  {
     "name": "timer: countdown",
     "input": "~timer.example,,Auto,Auto,,3,timer,,",
     "expected": {

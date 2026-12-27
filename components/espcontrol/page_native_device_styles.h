@@ -135,6 +135,20 @@ public:
   }
   bool resolve(const PageStore &store, PageId page, PageModalToken token,
                const ParsedCfg &config,
+               PageLightsOnModalEnvironment &e) const override {
+    if (!source(store, page, token))
+      return false;
+    PageOptionSelectModalEnvironment base;
+    colors(config, base);
+    const auto &d = profile_.display;
+    e.accent_color = base.accent_color;
+    e.label_font = fonts(page).label;
+    e.icon_font = display_icon_font(d);
+    e.width_compensation_percent = display_main_width_percent(d);
+    return true;
+  }
+  bool resolve(const PageStore &store, PageId page, PageModalToken token,
+               const ParsedCfg &config,
                PageMediaVolumeModalEnvironment &e) const override {
     if (!source(store, page, token))
       return false;

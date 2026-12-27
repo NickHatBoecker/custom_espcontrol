@@ -54,6 +54,7 @@
 #include "button_grid_flights.h"
 #include "button_grid_waste.h"
 #include "button_grid_open_entities.h"
+#include "button_grid_lights_on.h"
 #include "button_grid_actions.h"
 #include "button_grid_media_group.h"
 #include "button_grid_media_slider_lifecycle.h"

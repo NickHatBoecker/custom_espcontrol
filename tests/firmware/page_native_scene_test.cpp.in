@@ -109,6 +109,7 @@ struct PageNativeModalStyles {
   TestStyle<PageOptionSelectModalEnvironment> options;
   TestStyle<PageWasteModalEnvironment> waste;
   TestStyle<PageOpenEntitiesModalEnvironment> open_entities;
+  TestStyle<PageLightsOnModalEnvironment> lights_on;
   TestStyle<PageMediaVolumeModalEnvironment> volume;
   TestStyle<PageMediaControlModalEnvironment> media;
   PageWeatherModalStyle weather;
@@ -291,6 +292,7 @@ struct Styles : PageNativeSceneStyles {
   TEST_STYLE(PageOptionSelectModalEnvironment)
   TEST_STYLE(PageWasteModalEnvironment)
   TEST_STYLE(PageOpenEntitiesModalEnvironment)
+  TEST_STYLE(PageLightsOnModalEnvironment)
   TEST_STYLE(PageMediaVolumeModalEnvironment)
   TEST_STYLE(PageMediaControlModalEnvironment)
   TEST_STYLE(PageWeatherModalStyle)

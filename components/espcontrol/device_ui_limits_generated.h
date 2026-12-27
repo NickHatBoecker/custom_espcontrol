@@ -51,6 +51,7 @@ inline constexpr DeviceCardTypeSupport DEVICE_UI_CARD_TYPES_0[] = {
     {"weather_forecast", true},
     {"flights", true},
     {"open_entities", true},
+    {"lights_on", true},
     {"waste_collection", true},
     {"gpio_relay", true},
 };

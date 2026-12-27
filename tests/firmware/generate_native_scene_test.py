@@ -31,6 +31,7 @@ for family, name in (
         ('option_select', 'PageOptionSelectModalEnvironment'),
         ('waste', 'PageWasteModalEnvironment'),
         ('open_entities', 'PageOpenEntitiesModalEnvironment'),
+        ('lights_on', 'PageLightsOnModalEnvironment'),
         ('media_volume', 'PageMediaVolumeModalEnvironment'),
         ('media_control', 'PageMediaControlModalEnvironment'),
         ('weather', 'PageWeatherModalStyle'),

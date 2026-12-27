@@ -1,0 +1,55 @@
+{
+  "label": "Lights On",
+  "allowInSubpage": true,
+  "domains": [
+    "sensor"
+  ],
+  "options": [],
+  "normalization": {
+    "fields": {
+      "entity": {
+        "policy": "keep"
+      },
+      "label": {
+        "policy": "keep"
+      },
+      "icon": {
+        "policy": "default_if_empty",
+        "value": "Lightbulb Off"
+      },
+      "icon_on": {
+        "policy": "default_if_empty",
+        "value": "Lightbulb Group"
+      },
+      "sensor": {
+        "policy": "clear"
+      },
+      "unit": {
+        "policy": "keep"
+      },
+      "type": {
+        "policy": "default",
+        "value": "lights_on"
+      },
+      "precision": {
+        "policy": "clear"
+      },
+      "options": {
+        "policy": "keep"
+      }
+    },
+    "unknownOptions": "drop",
+    "canonicalOptionOrder": []
+  },
+  "default": {
+    "entity": "",
+    "label": "",
+    "icon": "Lightbulb Off",
+    "icon_on": "Lightbulb Group",
+    "sensor": "",
+    "unit": "",
+    "type": "lights_on",
+    "precision": "",
+    "options": ""
+  }
+}

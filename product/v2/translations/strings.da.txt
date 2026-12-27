@@ -7,6 +7,7 @@ alarm=Alarm
 alarm_action_failed=Alarmhandling mislykkedes
 alarm_did_not_change=Alarmen blev ikke ændret
 all_done=Færdig
+all_off=Sluk alt
 all_controls=Alle kontroller
 always_on=Altid tændt
 arm_away=Aktiver ude

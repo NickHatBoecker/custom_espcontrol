@@ -36,6 +36,7 @@ Use this page when you know what you want the panel to do but are not sure which
 | Show local date, time, or date and time | [Date & Time](/card-types/calendar) | No entity required for clock modes |
 | Show another city or timezone | [World Clock](/card-types/timezones) | No entity required |
 | Show current weather or daily high/low temperatures | [Weather](/card-types/weather) | `weather` |
+| Count lights that are on, list them, and turn them off | [Lights On](/card-types/lights-on) | Template `sensor` |
 | Count open doors, windows, and gates and list them | [Open Doors & Windows](/card-types/open-doors-windows) | Template `sensor` |
 | See when the next waste bins are collected | [Waste Collection](/card-types/waste-collection) | Template `sensor` |
 | Count aircraft flying near your home | [Flights](/card-types/flights) | Flightradar24 `sensor` |

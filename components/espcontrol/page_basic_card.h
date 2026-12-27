@@ -20,6 +20,7 @@
 #include "page_media_volume.h"
 #include "page_number_slider_runtime.h"
 #include "open_entities_view.h"
+#include "lights_on_view.h"
 #include "page_percent_slider_runtime.h"
 #include "page_renderer_runtime.h"
 #include "page_timer_runtime.h"
@@ -72,7 +73,8 @@ enum class BasicCardKind : uint8_t {
   WIFI_QR,
   SCREEN_LOCK,
   WASTE_COLLECTION,
-  OPEN_ENTITIES
+  OPEN_ENTITIES,
+  LIGHTS_ON
 };
 enum class BasicActionDisplay:uint8_t { NONE, ICON, TEXT, NUMBER };
 enum class BasicFolderMode : uint8_t { NONE, ENTITY, CLIMATE, MOWER, TIMER, CHILDREN, NUMBER, TEXT, STATUS, ALARM, POSITION, PREVIEW };

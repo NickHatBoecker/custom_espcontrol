@@ -91,7 +91,8 @@
       "timer",
       "flights",
       "waste_collection",
-      "open_entities"
+      "open_entities",
+      "lights_on"
     ],
     "capabilities": [
       "informationOnly",
@@ -695,6 +696,18 @@
       },
       "open_entities": {
         "driver": "open_entities",
+        "capabilities": {
+          "informationOnly": false,
+          "subscriptions": true,
+          "actions": true,
+          "numericControl": false,
+          "modal": true,
+          "runtimeAllocation": true,
+          "subpage": true
+        }
+      },
+      "lights_on": {
+        "driver": "lights_on",
         "capabilities": {
           "informationOnly": false,
           "subscriptions": true,
@@ -5539,6 +5552,61 @@
         "options": ""
       }
     },
+    "lights_on": {
+      "label": "Lights On",
+      "allowInSubpage": true,
+      "domains": [
+        "sensor"
+      ],
+      "options": [],
+      "normalization": {
+        "fields": {
+          "entity": {
+            "policy": "keep"
+          },
+          "label": {
+            "policy": "keep"
+          },
+          "icon": {
+            "policy": "default_if_empty",
+            "value": "Lightbulb Off"
+          },
+          "icon_on": {
+            "policy": "default_if_empty",
+            "value": "Lightbulb Group"
+          },
+          "sensor": {
+            "policy": "clear"
+          },
+          "unit": {
+            "policy": "keep"
+          },
+          "type": {
+            "policy": "default",
+            "value": "lights_on"
+          },
+          "precision": {
+            "policy": "clear"
+          },
+          "options": {
+            "policy": "keep"
+          }
+        },
+        "unknownOptions": "drop",
+        "canonicalOptionOrder": []
+      },
+      "default": {
+        "entity": "",
+        "label": "",
+        "icon": "Lightbulb Off",
+        "icon_on": "Lightbulb Group",
+        "sensor": "",
+        "unit": "",
+        "type": "lights_on",
+        "precision": "",
+        "options": ""
+      }
+    },
     "waste_collection": {
       "label": "Waste Collection",
       "allowInSubpage": true,
@@ -5949,6 +6017,7 @@
     "flights": "FL",
     "waste_collection": "WC",
     "open_entities": "OE",
+    "lights_on": "LO",
     "gpio_relay": "GR"
   }
 }

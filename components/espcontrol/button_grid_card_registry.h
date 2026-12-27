@@ -16,6 +16,7 @@ enum class Family : uint8_t {
   FLIGHTS,
   WASTE_COLLECTION,
   OPEN_ENTITIES,
+  LIGHTS_ON,
   CLIMATE,
   COVER,
   OCCUPANCY,
