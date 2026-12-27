@@ -81,20 +81,11 @@ inline std::string waste_card_title(const WasteCardCtx *ctx) {
 inline void waste_apply_card(WasteCardCtx *ctx) {
   if (!ctx || !ctx->btn || !ctx->label_lbl) return;
   lv_label_set_display_text(ctx->label_lbl, waste_card_title(ctx).c_str());
-  const bool due = waste_card_ready(ctx) && ctx->days_until <= 1;
-  const auto checked =
-    static_cast<lv_style_selector_t>(LV_PART_MAIN) |
-    static_cast<lv_style_selector_t>(LV_STATE_CHECKED);
-  int border = 0;
-  if (due) {
-    const uint32_t fill = ctx->has_color
-      ? display_correct_color(ctx->color, ctx->display) : ctx->accent_color;
-    apply_button_colors(ctx->btn, true, fill, false, 0);
-    if (ctx->has_color && espcontrol::waste::color_needs_border(ctx->color)) border = 3;
-  }
-  lv_obj_set_style_border_width(ctx->btn, border, checked);
-  lv_obj_set_style_border_color(ctx->btn, lv_color_hex(0xB0B0B0), checked);
-  set_card_checked_state(ctx->btn, due);
+  // The card takes the bin colour whenever a collection date is known.
+  const bool colored = waste_card_ready(ctx) && ctx->has_color;
+  if (colored)
+    apply_button_colors(ctx->btn, true, display_correct_color(ctx->color, ctx->display), false, 0);
+  set_card_checked_state(ctx->btn, colored);
 }
 
 inline std::vector<std::string> waste_split_bins(const std::string &text) {

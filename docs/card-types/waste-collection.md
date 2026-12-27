@@ -6,7 +6,7 @@ description:
 
 # Waste Collection
 
-A Waste Collection card shows when bins are next collected: **Today**, **Tomorrow**, or a date such as **Mon, 28.12.** in the panel's language. On the day before and the day of collection the card is highlighted. Tap it to see which bins are due.
+A Waste Collection card shows when bins are next collected: **Today**, **Tomorrow**, or a date such as **Mon, 28.12.** in the panel's language. The card takes the colour of the next bin. Tap it to see which bins are due.
 
 ## Home Assistant Template Sensor
 
@@ -16,7 +16,7 @@ The card reads one `sensor` entity. Its state is the next collection date, with 
 | --- | --- |
 | `days_until` | Days from today (`0` = today, `1` = tomorrow) |
 | `bins` | Comma-separated bin names for that date |
-| `color` | `#RRGGBB` highlight colour, or empty to use the card's accent colour |
+| `color` | `#RRGGBB` card colour, or empty to keep the normal card colour |
 
 The example below builds it from a calendar with one all-day event per bin. Add it to `configuration.yaml`, replace `calendar.mullabfuhr` (in three places) with your calendar, and adjust the names in the `color` attribute to match your event titles exactly.
 
@@ -48,7 +48,7 @@ template:
                | selectattr('start', 'ge', now().date() | string)
                | sort(attribute='start') | list }}
           next_date: "{{ events[0].start[:10] if events else '' }}"
-          bins: >
+          bin_list: >
             {{ events | selectattr('start', 'search', next_date)
                | map(attribute='summary') | map('trim') | unique | list
                if next_date else [] }}
@@ -63,7 +63,7 @@ template:
           days_until: >
             {{ (as_datetime(next_date).date() - now().date()).days
                if next_date else -1 }}
-          bins: "{{ bins | join(', ') }}"
+          bins: "{{ bin_list | join(', ') }}"
           color: >
             {% set colors = {
               'Restmülltonne': '#000000',
@@ -71,7 +71,7 @@ template:
               'Papiertonne': '#795548',
               'Gelbe Tonne': '#FDD835'
             } %}
-            {{ colors.get(bins[0], '') if bins | count == 1 else '' }}
+            {% if bin_list | count > 1 %}#7B1FA2{% else %}{{ colors.get(bin_list | first, '') if bin_list else '' }}{% endif %}
 ```
 
 Check the configuration under **Developer Tools → YAML**, then restart Home Assistant (or reload **Template Entities** if you already use `template:`).
@@ -83,4 +83,6 @@ Check the configuration under **Developer Tools → YAML**, then restart Home As
 3. Optionally choose another **Icon**.
 4. Apply the configuration.
 
-The card shows `--` while the sensor has no upcoming date or is unavailable. A very dark highlight colour gets a light border so it stays visible on the black screen.
+The card shows `--` while the sensor has no upcoming date or is unavailable. Days with several bins use violet (`#7B1FA2`).
+
+Keep the variable name `bin_list` different from the `bins` attribute: inside later attributes the name `bins` refers to the joined text, not the list.

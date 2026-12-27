@@ -73,7 +73,8 @@ void waste_collection_card(const DeviceUiLimits &limits) {
   subscriptions.send("sensor.bins", "days_until", "5");
   subscriptions.send("sensor.bins", "color", "#000000");
   auto view = read_basic_card(card, {17, 0}, state);
-  assert(std::strcmp(view.text, "Mon, 28.12.") == 0 && view.formatted_label && !view.on && !view.sensor_color);
+  assert(std::strcmp(view.text, "Mon, 28.12.") == 0 && view.formatted_label && !view.on && view.sensor_color == 0x000000u);
+  assert(!card.active_color);
   subscriptions.send("sensor.bins", "days_until", "1");
   view = read_basic_card(card, {17, 0}, state);
   assert(std::strcmp(view.text, "Tomorrow") == 0 && view.on && view.sensor_color == 0x000000u);
