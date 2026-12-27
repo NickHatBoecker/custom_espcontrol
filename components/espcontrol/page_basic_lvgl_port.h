@@ -1539,18 +1539,6 @@ class PageBasicLvglPort final:public PageRendererPort {
       s.background = background;
       s.foreground = paint_foreground;
     }
-    // Shells are shared between pages, so the border is removed again when this
-    // shell is rebound to another card or the collection is no longer due.
-    const bool waste_border = definition.kind == BasicCardKind::WASTE_COLLECTION && value.sensor_color &&
-                              waste::color_needs_border(*value.sensor_color);
-    if (waste_border || s.waste_border) {
-      for (const auto selector : {static_cast<lv_style_selector_t>(LV_PART_MAIN),
-                                  static_cast<lv_style_selector_t>(LV_PART_MAIN) | LV_STATE_CHECKED}) {
-        lv_obj_set_style_border_width(w.button, waste_border ? 3 : 0, selector);
-        lv_obj_set_style_border_color(w.button, lv_color_hex(waste_border ? 0xB0B0B0 : 0x000000), selector);
-      }
-      s.waste_border = waste_border;
-    }
     if(w.fill) {
       if (definition.kind == BasicCardKind::PERCENT_SLIDER ||
           definition.kind == BasicCardKind::NUMBER_SLIDER ||
@@ -1885,7 +1873,7 @@ class PageBasicLvglPort final:public PageRendererPort {
     lv_coord_t sensor_x{0}, sensor_y{0}, sensor_width{0}, value_width{0};
     lv_coord_t unit_bottom_padding{0}, sensor_column_gap{0};
     lv_coord_t title_max_height{0}, value_max_height{0};
-    bool painted{false}, stacked_reading{false}, bound_title{false}, numeric_sublabel{false}, waste_border{false};
+    bool painted{false}, stacked_reading{false}, bound_title{false}, numeric_sublabel{false};
     lv_label_long_mode_t value_mode{LV_LABEL_LONG_WRAP};
     const lv_font_t *value_font{nullptr}, *unit_font{nullptr};
     size_t index{0};

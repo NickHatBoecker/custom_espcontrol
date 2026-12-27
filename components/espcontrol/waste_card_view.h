@@ -71,13 +71,4 @@ inline void format_title(char *out, size_t size, std::string_view iso, int days,
     std::snprintf(out, size, "%s", date);
 }
 
-// Dark highlight colours (black residual waste bin) would vanish on the black
-// screen background, so they get a light border.
-inline bool color_needs_border(uint32_t color) {
-  const uint32_t r = (color >> 16) & 0xFF;
-  const uint32_t g = (color >> 8) & 0xFF;
-  const uint32_t b = color & 0xFF;
-  return (r * 299 + g * 587 + b * 114) / 1000 < 48;
-}
-
 }  // namespace espcontrol::waste

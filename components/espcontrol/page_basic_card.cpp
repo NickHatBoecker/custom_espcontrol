@@ -431,7 +431,7 @@ bool prepare_basic_card(const PageStore& store, CardId id, BasicCardDefinition& 
     out.label = {};
     if (out.icon.empty() || out.icon == "Auto") out.icon = "Trash Can";
     out.icon_on = out.icon;
-    out.active_color = true;
+    out.active_color = false;  // The bin colour is the only highlight.
   } else if (type == "open_entities") {
     // label: caption for zero or several open items, unit: caption for exactly one.
     out.kind = BasicCardKind::OPEN_ENTITIES;
@@ -1498,7 +1498,8 @@ static BasicCardState read_basic_card_base(
     result.on = days >= 0 && days <= 1 && std::strcmp(result.text, "--") != 0;
     const auto color = find(state, handle, card.entity, "color");
     uint32_t fill = 0;
-    if (result.on && available(color) && waste::parse_color(color.value, fill)) result.sensor_color = fill;
+    if (days >= 0 && std::strcmp(result.text, "--") != 0 && available(color) && waste::parse_color(color.value, fill))
+      result.sensor_color = fill;
     return result;
   }
   if (card.kind == BasicCardKind::OPEN_ENTITIES) {
